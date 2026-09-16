@@ -17,7 +17,7 @@ export default function Brands() {
             <span className="text-[10px] font-black text-gray-400 tracking-[0.2em] uppercase">Brands</span>
             <div className="h-1 w-8 bg-gray-300 rounded-full" />
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-dark tracking-tight">
             Top Brands We Carry
           </h2>
         </div>
@@ -33,8 +33,8 @@ export default function Brands() {
                 key={i}
                 className="flex-shrink-0 mx-4 md:mx-6"
               >
-                <div className="h-16 md:h-20 w-32 md:w-40 bg-gray-50 border border-gray-100 rounded-2xl flex items-center justify-center hover:shadow-lg hover:border-blue-100 transition-all duration-300 cursor-pointer group">
-                  <span className="text-sm md:text-base font-bold text-gray-400 group-hover:text-blue-600 transition-colors tracking-wide">
+                <div className="h-16 md:h-20 w-32 md:w-40 bg-line/50 border border-line rounded-2xl flex items-center justify-center hover:shadow-lg hover:border-primary/40 transition-all duration-300 cursor-pointer group">
+                  <span className="text-sm md:text-base font-bold text-muted group-hover:text-primary transition-colors tracking-wide">
                     {brand}
                   </span>
                 </div>

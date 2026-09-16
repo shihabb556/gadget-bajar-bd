@@ -183,7 +183,7 @@ export default function CategoriesPage() {
                                                 variant="ghost"
                                                 size="icon"
                                                 onClick={() => confirmDelete(cat._id)}
-                                                className="text-red-600 hover:text-red-900 hover:bg-red-50"
+                                                className="text-error hover:text-error hover:bg-error-soft"
                                             >
                                                 <Trash2 className="w-4 h-4" />
                                             </Button>

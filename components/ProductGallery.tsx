@@ -57,7 +57,7 @@ export default function ProductGallery({ images, name, selectedIndex }: ProductG
         <div className="space-y-6">
             {/* Main Carousel */}
             <div className="relative group">
-                <div className="overflow-hidden rounded-[2.5rem] border border-gray-100 shadow-xl shadow-blue-100/20 bg-white" ref={emblaRef}>
+                <div className="overflow-hidden rounded-[2.5rem] border border-line shadow-xl shadow-primary/10 bg-white" ref={emblaRef}>
                     <div className="flex">
                         {images.map((img, index) => (
                             <div key={index} className="flex-[0_0_100%] min-w-0 relative aspect-square">
@@ -105,7 +105,7 @@ export default function ProductGallery({ images, name, selectedIndex }: ProductG
                         onClick={() => scrollTo(idx)}
                         className={`
                             relative flex-shrink-0 w-24 h-24 rounded-2xl overflow-hidden border-2 transition-all
-                            ${currentIdx === idx ? 'border-blue-600 ring-4 ring-blue-50' : 'border-gray-100 hover:border-blue-200'}
+                            ${currentIdx === idx ? 'border-primary ring-4 ring-primary-light' : 'border-line hover:border-primary/40'}
                         `}
                     >
                         <Image

@@ -32,29 +32,29 @@ const CATEGORY_ICONS: Record<string, string> = {
 };
 
 const CATEGORY_COLORS: Record<number, string> = {
-  0: 'from-blue-500 to-blue-400',
-  1: 'from-orange-500 to-orange-400',
-  2: 'from-emerald-500 to-emerald-400',
-  3: 'from-violet-500 to-violet-400',
-  4: 'from-pink-500 to-pink-400',
-  5: 'from-cyan-500 to-cyan-400',
-  6: 'from-amber-500 to-amber-400',
-  7: 'from-rose-500 to-rose-400',
-  8: 'from-indigo-500 to-indigo-400',
-  9: 'from-teal-500 to-teal-400',
+  0: 'from-primary to-primary-dark',
+  1: 'from-dark to-dark-soft',
+  2: 'from-primary to-primary-dark',
+  3: 'from-dark to-dark-soft',
+  4: 'from-primary to-primary-dark',
+  5: 'from-dark to-dark-soft',
+  6: 'from-primary to-primary-dark',
+  7: 'from-dark to-dark-soft',
+  8: 'from-primary to-primary-dark',
+  9: 'from-dark to-dark-soft',
 };
 
 const CATEGORY_BG: Record<number, string> = {
-  0: 'bg-blue-50 group-hover:bg-blue-100',
-  1: 'bg-orange-50 group-hover:bg-orange-100',
-  2: 'bg-emerald-50 group-hover:bg-emerald-100',
-  3: 'bg-violet-50 group-hover:bg-violet-100',
-  4: 'bg-pink-50 group-hover:bg-pink-100',
-  5: 'bg-cyan-50 group-hover:bg-cyan-100',
-  6: 'bg-amber-50 group-hover:bg-amber-100',
-  7: 'bg-rose-50 group-hover:bg-rose-100',
-  8: 'bg-indigo-50 group-hover:bg-indigo-100',
-  9: 'bg-teal-50 group-hover:bg-teal-100',
+  0: 'bg-primary-light group-hover:bg-primary-soft',
+  1: 'bg-line group-hover:bg-line/70',
+  2: 'bg-primary-light group-hover:bg-primary-soft',
+  3: 'bg-line group-hover:bg-line/70',
+  4: 'bg-primary-light group-hover:bg-primary-soft',
+  5: 'bg-line group-hover:bg-line/70',
+  6: 'bg-primary-light group-hover:bg-primary-soft',
+  7: 'bg-line group-hover:bg-line/70',
+  8: 'bg-primary-light group-hover:bg-primary-soft',
+  9: 'bg-line group-hover:bg-line/70',
 };
 
 export default function ShopByCategory({ categories }: { categories: Category[] }) {
@@ -70,8 +70,8 @@ export default function ShopByCategory({ categories }: { categories: Category[] 
         <div className="flex items-end justify-between mb-10 md:mb-12">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <div className="h-1 w-8 bg-blue-600 rounded-full" />
-              <span className="text-[10px] font-black text-blue-600 tracking-[0.2em] uppercase">Browse</span>
+              <div className="h-1 w-8 bg-primary rounded-full" />
+              <span className="text-[10px] font-black text-primary tracking-[0.2em] uppercase">Browse</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">
               Shop by Category
@@ -80,7 +80,7 @@ export default function ShopByCategory({ categories }: { categories: Category[] 
           </div>
           <Link
             href="/shop"
-            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700 transition-colors group/view"
+            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-primary-dark transition-colors group/view"
           >
             View All
             <ArrowRight className="w-4 h-4 transition-transform group-hover/view:translate-x-0.5" />
@@ -117,7 +117,7 @@ export default function ShopByCategory({ categories }: { categories: Category[] 
                     </div>
                   )}
                 </div>
-                <h3 className="text-xs md:text-sm font-bold text-gray-700 truncate group-hover:text-gray-900 transition-colors">
+                <h3 className="text-xs md:text-sm font-bold text-text truncate group-hover:text-dark transition-colors">
                   {cat.name}
                 </h3>
               </Link>

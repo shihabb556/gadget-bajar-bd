@@ -85,13 +85,13 @@ function LoginForm() {
                         Sign in to your account
                     </h2>
                     {registered && (
-                        <div className="mt-2 text-center text-sm text-green-600 bg-green-50 p-2 rounded">
+                        <div className="mt-2 text-center text-sm text-success bg-success-soft p-2 rounded">
                             Account created successfully. Please login.
                         </div>
                     )}
                     <p className="mt-2 text-center text-sm text-gray-600">
                         Or{' '}
-                        <Link href="/auth/register" className="font-medium text-indigo-600 hover:text-indigo-500">
+                        <Link href="/auth/register" className="font-medium text-primary hover:text-primary-dark">
                             create a new account
                         </Link>
                     </p>
@@ -106,7 +106,7 @@ function LoginForm() {
                                 type="email"
                                 autoComplete="email"
                                 required
-                                className="relative block w-full appearance-none rounded-none rounded-t-md border border-gray-300 px-3 py-2 text-gray-700 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm bg-white"
+                                className="relative block w-full appearance-none rounded-none rounded-t-md border border-line px-3 py-2 text-text placeholder-muted focus:z-10 focus:border-primary focus:outline-none focus:ring-primary sm:text-sm bg-white"
                                 placeholder="Email address"
                                 value={formData.email}
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -120,7 +120,7 @@ function LoginForm() {
                                 type="password"
                                 autoComplete="current-password"
                                 required
-                                className="relative block w-full appearance-none rounded-none rounded-b-md border border-gray-300 px-3 py-2 text-gray-700 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm bg-white"
+                                className="relative block w-full appearance-none rounded-none rounded-b-md border border-line px-3 py-2 text-text placeholder-muted focus:z-10 focus:border-primary focus:outline-none focus:ring-primary sm:text-sm bg-white"
                                 placeholder="Password"
                                 value={formData.password}
                                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -129,11 +129,11 @@ function LoginForm() {
                     </div>
 
                     {error && (
-                        <div className={`p-4 rounded-xl text-sm text-center font-bold animate-in fade-in slide-in-from-top-2 duration-300 ${lockedUntil ? 'bg-red-50 text-red-600 border border-red-100' : 'text-red-500'}`}>
+                        <div className={`p-4 rounded-xl text-sm text-center font-bold animate-in fade-in slide-in-from-top-2 duration-300 ${lockedUntil ? 'bg-error-soft text-error border border-error/20' : 'text-error'}`}>
                             {lockedUntil && (
                                 <div className="flex flex-col items-center gap-2 mb-2">
-                                    <div className="h-10 w-10 bg-red-100 rounded-full flex items-center justify-center">
-                                        <svg className="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <div className="h-10 w-10 bg-error-soft rounded-full flex items-center justify-center">
+                                        <svg className="h-6 w-6 text-error" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m0 0v2m0-2h2m-2 0H10m4-11a4 4 0 11-8 0 4 4 0 018 0zM7 10h10M5 21h14a2 2 0 002-2V11a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                                         </svg>
                                     </div>
@@ -142,9 +142,9 @@ function LoginForm() {
                             )}
                             {error}
                             {lockedUntil && (
-                                <div className="mt-3 py-2 bg-white rounded-lg border border-red-100 shadow-sm inline-block px-4">
-                                    <span className="text-gray-400 text-[10px]   font-black block mb-1">Time Remaining</span>
-                                    <span className="text-red-600 font-mono text-xl tabular-nums">{timeLeft}</span>
+                                <div className="mt-3 py-2 bg-white rounded-lg border border-error/20 shadow-sm inline-block px-4">
+                                    <span className="text-muted text-[10px]   font-black block mb-1">Time Remaining</span>
+                                    <span className="text-error font-mono text-xl tabular-nums">{timeLeft}</span>
                                 </div>
                             )}
                         </div>
@@ -154,7 +154,7 @@ function LoginForm() {
                         <Button
                             type="submit"
                             disabled={loading || !!lockedUntil}
-                            className={`group relative flex w-full justify-center rounded-xl py-3 px-4 text-xs font-black   tracking-widest transition-all duration-300 ${lockedUntil ? 'bg-gray-100 text-gray-400! border-gray-200 cursor-not-allowed shadow-none' : 'bg-indigo-600 text-white! hover:bg-indigo-700 shadow-lg shadow-indigo-100'}`}
+                            className={`group relative flex w-full justify-center rounded-xl py-3 px-4 text-xs font-black   tracking-widest transition-all duration-300 ${lockedUntil ? 'bg-line text-text! border-line cursor-not-allowed shadow-none' : 'bg-primary text-white! hover:bg-primary-dark shadow-lg shadow-primary/25'}`}
                         >
                             {loading ? 'Processing...' : lockedUntil ? 'Locked' : 'Sign in'}
                         </Button>

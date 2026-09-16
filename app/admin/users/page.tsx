@@ -129,7 +129,7 @@ export default function UsersPage() {
                                             <div className="text-sm text-gray-500">{user.email}</div>
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
-                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.role === 'ADMIN' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800'
+                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.role === 'ADMIN' ? 'bg-primary-light text-primary' : 'bg-gray-100 text-text'
                                                 }`}>
                                                 {user.role}
                                             </span>
@@ -139,14 +139,14 @@ export default function UsersPage() {
                                             <Button
                                                 variant="ghost"
                                                 size="sm"
-                                                className="h-6 px-1 text-[10px] text-blue-600 hover:text-blue-700 underline"
+                                                className="h-6 px-1 text-[10px] text-primary hover:text-primary-dark underline"
                                                 onClick={() => window.location.href = `/admin/orders?userId=${user._id}`}
                                             >
                                                 View all
                                             </Button>
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
-                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.isActive ? 'bg-success-soft text-success' : 'bg-error-soft text-error'
                                                 }`}>
                                                 {user.isActive ? 'Active' : 'Inactive'}
                                             </span>
@@ -172,7 +172,7 @@ export default function UsersPage() {
                                             <Button
                                                 size="sm"
                                                 variant="outline"
-                                                className="text-red-600 border-red-100 hover:bg-red-50 hover:text-red-700 h-9 w-9 p-0"
+                                                className="text-error border-error/20 hover:bg-error-soft hover:text-error h-9 w-9 p-0"
                                                 onClick={() => deleteUser(user._id, user.name)}
                                                 title="Delete User"
                                             >

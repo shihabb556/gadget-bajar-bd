@@ -47,7 +47,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
                             variant={currentPage === page ? 'default' : 'outline'}
                             size="sm"
                             onClick={() => onPageChange(page)}
-                            className={`h-8 w-8 p-0 text-xs ${currentPage === page ? 'bg-indigo-600 text-white' : 'text-gray-600'
+                            className={`h-8 w-8 p-0 text-xs ${currentPage === page ? 'bg-primary text-white' : 'text-text'
                                 }`}
                         >
                             {page}

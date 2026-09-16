@@ -109,8 +109,8 @@ export default function ProductActions({
                                     key={name}
                                     onClick={() => handleColorSelect(color)}
                                     className={`px-4 py-2 rounded-xl text-xs font-bold transition-all border-2 ${selectedColor === name
-                                        ? 'border-blue-600 bg-blue-50 text-blue-600 shadow-sm'
-                                        : 'border-gray-100 bg-gray-50 text-gray-600 hover:border-gray-200'
+                                        ? 'border-primary bg-primary-light text-primary shadow-sm'
+                                        : 'border-line bg-gray-50 text-text hover:border-line/80'
                                         }`}
                                 >
                                     {name}
@@ -152,7 +152,7 @@ export default function ProductActions({
                 <Button
                     onClick={handleAddToCart}
                     disabled={product.stock <= 0}
-                    className="h-16 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black   tracking-[0.2em] text-xs gap-3 shadow-xl shadow-blue-100 transition-all active:scale-95"
+                    className="h-16 rounded-2xl bg-primary hover:bg-primary-dark text-white font-black   tracking-[0.2em] text-xs gap-3 shadow-xl shadow-primary/25 transition-all active:scale-95"
                 >
                     <ShoppingCart className="h-4 w-4" /> Add to Cart
                 </Button>
@@ -160,7 +160,7 @@ export default function ProductActions({
                     onClick={handleBuyNow}
                     disabled={product.stock <= 0}
                     variant="outline"
-                    className="h-16 rounded-2xl border-2 border-gray-900 bg-gray-900 text-white hover:bg-gray-800 font-black   tracking-[0.2em] text-xs gap-3 transition-all active:scale-95"
+                    className="h-16 rounded-2xl border-2 border-dark bg-dark text-white hover:bg-dark-soft font-black   tracking-[0.2em] text-xs gap-3 transition-all active:scale-95"
                 >
                     <Zap className="h-4 w-4" /> Buy It Now
                 </Button>

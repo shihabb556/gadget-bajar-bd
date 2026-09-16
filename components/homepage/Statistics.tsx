@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Users, ShoppingBag, Truck, ThumbsUp } from 'lucide-react';
 
 const stats = [
-  { icon: Users, value: 10000, suffix: '+', label: 'Happy Customers', color: 'from-blue-500 to-blue-600' },
-  { icon: ShoppingBag, value: 25000, suffix: '+', label: 'Products Sold', color: 'from-orange-500 to-orange-600' },
-  { icon: Truck, value: 20000, suffix: '+', label: 'Orders Delivered', color: 'from-green-500 to-green-600' },
-  { icon: ThumbsUp, value: 98, suffix: '%', label: 'Positive Reviews', color: 'from-purple-500 to-purple-600' },
+  { icon: Users, value: 10000, suffix: '+', label: 'Happy Customers', color: 'from-primary to-primary-dark' },
+  { icon: ShoppingBag, value: 25000, suffix: '+', label: 'Products Sold', color: 'from-dark to-dark-soft' },
+  { icon: Truck, value: 20000, suffix: '+', label: 'Orders Delivered', color: 'from-primary to-primary-dark' },
+  { icon: ThumbsUp, value: 98, suffix: '%', label: 'Positive Reviews', color: 'from-dark to-dark-soft' },
 ];
 
 function useCountUp(end: number, duration: number = 2000) {
@@ -50,10 +50,10 @@ function StatItem({ stat }: { stat: typeof stats[0] }) {
       <div className={`w-16 h-16 bg-gradient-to-br ${stat.color} rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
         <Icon className="w-7 h-7 text-white" />
       </div>
-      <p className="text-3xl md:text-4xl font-extrabold text-gray-900 tracking-tight">
+      <p className="text-3xl md:text-4xl font-extrabold text-dark tracking-tight">
         {stat.value >= 1000 ? `${(count / 1000).toFixed(count >= 1000 ? 0 : 0)},${String(count % 1000).padStart(3, '0')}` : count}{stat.suffix}
       </p>
-      <p className="text-sm text-gray-400 font-medium mt-1">{stat.label}</p>
+      <p className="text-sm text-muted font-medium mt-1">{stat.label}</p>
     </div>
   );
 }

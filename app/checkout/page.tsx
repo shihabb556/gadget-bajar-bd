@@ -179,54 +179,54 @@ export default function CheckoutPage() {
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div className="flex items-center gap-4 mb-8">
-                    <div className="h-12 w-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-indigo-100">
+                    <div className="h-12 w-12 bg-primary rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary/25">
                         <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                         </svg>
                     </div>
-                    <h1 className="text-xl font-extrabold text-gray-700 tracking-tight italic">Secure Checkout</h1>
+                    <h1 className="text-xl font-extrabold text-dark tracking-tight italic">Secure Checkout</h1>
                 </div>
 
                 <div className="lg:grid lg:grid-cols-12 lg:gap-x-12 lg:items-start">
                     <div className="lg:col-span-7">
                         <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 mb-8 transition-all hover:shadow-md">
-                            <h2 className="text-xl font-bold text-gray-700 mb-6 flex items-center gap-2">
-                                <span className="h-6 w-6 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center text-xs">1</span>
+                            <h2 className="text-xl font-bold text-text mb-6 flex items-center gap-2">
+                                <span className="h-6 w-6 bg-primary-light text-primary rounded-full flex items-center justify-center text-xs">1</span>
                                 Shipping Information
                             </h2>
                             {/* {settings.advanceOption === 'Paid' && ( */}
-                            <div className="mb-8 overflow-hidden rounded-2xl border border-indigo-100 shadow-sm">
-                                <div className="bg-indigo-600 px-6 py-4">
+                            <div className="mb-8 overflow-hidden rounded-2xl border border-primary/20 shadow-sm">
+                                <div className="bg-primary px-6 py-4">
                                     <h3 className="text-lg font-bold text-white flex items-center gap-2">
                                         📦 অর্ডার কনফার্মেশন নোটিস 📦
                                     </h3>
                                 </div>
-                                <div className="bg-indigo-50/30 p-6 space-y-4">
+                                <div className="bg-primary-light/30 p-6 space-y-4">
                                     <p className="text-sm font-medium text-gray-800 leading-relaxed">
                                         প্রিয় কাস্টমার,<br />
                                         আপনার অর্ডার কনফার্ম করার জন্য অনুগ্রহ করে সঠিক তথ্য দিন এবং ১০০ টাকা অ্যাডভান্স প্রদান করুন।
                                     </p>
                                     <div className="space-y-2">
                                         <div className="flex items-center gap-2 text-sm text-gray-700 font-bold">
-                                            <span className="text-green-600">✅</span> অ্যাডভান্স পাওয়ার পরই আপনার অর্ডার প্রসেস শুরু হবে।
+                                            <span className="text-success">✅</span> অ্যাডভান্স পাওয়ার পরই আপনার অর্ডার প্রসেস শুরু হবে।
                                         </div>
                                         <div className="flex items-center gap-2 text-sm text-gray-700 font-bold">
-                                            <span className="text-green-600">✅</span> বিকাশ / নগদ / রকেট মাধ্যমে পেমেন্ট করতে পারবেন।
+                                            <span className="text-success">✅</span> বিকাশ / নগদ / রকেট মাধ্যমে পেমেন্ট করতে পারবেন।
                                         </div>
                                     </div>
-                                    <div className="pt-4 border-t border-indigo-100">
-                                        <p className="text-xs font-black text-indigo-600   tracking-widest mb-2">পেমেন্ট নাম্বার (অ্যাডভান্স):</p>
+                                    <div className="pt-4 border-t border-primary/20">
+                                        <p className="text-xs font-black text-primary   tracking-widest mb-2">পেমেন্ট নাম্বার (অ্যাডভান্স):</p>
                                         <div className="flex items-center gap-3">
                                             <div className="h-10 w-10 bg-white rounded-full flex items-center justify-center shadow-sm">
                                                 <span className="text-xl">📲</span>
                                             </div>
                                             <div>
-                                                <p className="text-xl font-black text-gray-700">01620-919681</p>
+                                                <p className="text-xl font-black text-dark">01620-919681</p>
                                                 <p className="text-[10px] text-gray-500 font-bold   tracking-tight">বিকাশ / নগদ / রকেট (Send Money)</p>
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="pt-4 text-[11px] text-gray-500 font-medium bg-white/50 p-3 rounded-xl border border-indigo-50">
+                                    <div className="pt-4 text-[11px] text-muted font-medium bg-white/50 p-3 rounded-xl border border-primary/10">
                                         <p className="mb-2 font-bold text-gray-700">নিচের তথ্যগুলো দিয়ে অর্ডার কনফার্ম করুন:</p>
                                         <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                                             <p>— নাম</p>
@@ -251,11 +251,11 @@ export default function CheckoutPage() {
                                                     required
                                                     value={guestName}
                                                     onChange={(e) => setGuestName(e.target.value)}
-                                                    className={`rounded-xl border ${fieldErrors.guestName ? 'border-red-500' : 'border-gray-200'} focus:border-indigo-600 focus:ring-0`}
+                                                    className={`rounded-xl border ${fieldErrors.guestName ? 'border-error' : 'border-line'} focus:border-primary focus:ring-0`}
                                                     placeholder="Your Full Name"
                                                 />
                                                 {fieldErrors.guestName && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.guestName}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.guestName}</p>
                                                 )}
                                             </>
                                         )}
@@ -271,11 +271,11 @@ export default function CheckoutPage() {
                                                     type="email"
                                                     value={guestEmail}
                                                     onChange={(e) => setGuestEmail(e.target.value)}
-                                                    className={`rounded-xl border ${fieldErrors.guestEmail ? 'border-red-500' : 'border-gray-200'} focus:border-indigo-600 focus:ring-0`}
+                                                    className={`rounded-xl border ${fieldErrors.guestEmail ? 'border-error' : 'border-line'} focus:border-primary focus:ring-0`}
                                                     placeholder="email@example.com"
                                                 />
                                                 {fieldErrors.guestEmail && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.guestEmail}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.guestEmail}</p>
                                                 )}
                                             </>
                                         )}
@@ -286,11 +286,11 @@ export default function CheckoutPage() {
                                             required
                                             value={shippingAddress.village}
                                             onChange={(e) => setShippingAddress({ ...shippingAddress, village: e.target.value })}
-                                            className={`rounded-xl border ${fieldErrors['shippingAddress.village'] ? 'border-red-500' : 'border-gray-200'} focus:border-indigo-600 focus:ring-0`}
+                                            className={`rounded-xl border ${fieldErrors['shippingAddress.village'] ? 'border-error' : 'border-line'} focus:border-primary focus:ring-0`}
                                             placeholder="House 12, Road 5"
                                         />
                                         {fieldErrors['shippingAddress.village'] && (
-                                            <p className="mt-1 text-xs text-red-500">{fieldErrors['shippingAddress.village']}</p>
+                                            <p className="mt-1 text-xs text-error">{fieldErrors['shippingAddress.village']}</p>
                                         )}
                                     </div>
                                     <div>
@@ -299,11 +299,11 @@ export default function CheckoutPage() {
                                             required
                                             value={shippingAddress.thana}
                                             onChange={(e) => setShippingAddress({ ...shippingAddress, thana: e.target.value })}
-                                            className={`rounded-xl border ${fieldErrors['shippingAddress.thana'] ? 'border-red-500' : 'border-gray-200'} focus:border-indigo-600 focus:ring-0`}
+                                            className={`rounded-xl border ${fieldErrors['shippingAddress.thana'] ? 'border-error' : 'border-line'} focus:border-primary focus:ring-0`}
                                             placeholder="Your Thana"
                                         />
                                         {fieldErrors['shippingAddress.thana'] && (
-                                            <p className="mt-1 text-xs text-red-500">{fieldErrors['shippingAddress.thana']}</p>
+                                            <p className="mt-1 text-xs text-error">{fieldErrors['shippingAddress.thana']}</p>
                                         )}
                                     </div>
                                     <div>
@@ -312,11 +312,11 @@ export default function CheckoutPage() {
                                             required
                                             value={shippingAddress.district}
                                             onChange={(e) => setShippingAddress({ ...shippingAddress, district: e.target.value })}
-                                            className={`rounded-xl border ${fieldErrors['shippingAddress.district'] ? 'border-red-500' : 'border-gray-200'} focus:border-indigo-600 focus:ring-0`}
+                                            className={`rounded-xl border ${fieldErrors['shippingAddress.district'] ? 'border-error' : 'border-line'} focus:border-primary focus:ring-0`}
                                             placeholder="Your District"
                                         />
                                         {fieldErrors['shippingAddress.district'] && (
-                                            <p className="mt-1 text-xs text-red-500">{fieldErrors['shippingAddress.district']}</p>
+                                            <p className="mt-1 text-xs text-error">{fieldErrors['shippingAddress.district']}</p>
                                         )}
                                     </div>
                                     <div className="md:col-span-2">
@@ -326,15 +326,15 @@ export default function CheckoutPage() {
                                                 type="button"
                                                 onClick={() => setDeliveryArea('Inside Dhaka')}
                                                 className={`p-4 rounded-xl border-2 text-left transition-all ${deliveryArea === 'Inside Dhaka'
-                                                    ? 'border-indigo-600 bg-indigo-50 shadow-sm'
-                                                    : 'border-gray-100 hover:border-gray-200 bg-gray-50'
+                                                    ? 'border-primary bg-primary-light shadow-sm'
+                                                    : 'border-line hover:border-line/80 bg-gray-50'
                                                     }`}
                                             >
                                                 <div className="flex items-center justify-between mb-1">
-                                                    <span className={`text-sm font-black   tracking-tight ${deliveryArea === 'Inside Dhaka' ? 'text-indigo-600' : 'text-gray-700'}`}>
+                                                    <span className={`text-sm font-black   tracking-tight ${deliveryArea === 'Inside Dhaka' ? 'text-primary' : 'text-text'}`}>
                                                         Inside Dhaka
                                                     </span>
-                                                    {deliveryArea === 'Inside Dhaka' && <span className="text-indigo-600 font-bold">✓</span>}
+                                                    {deliveryArea === 'Inside Dhaka' && <span className="text-primary font-bold">✓</span>}
                                                 </div>
                                                 <p className="text-[10px] text-gray-500 font-bold   tracking-widest">Charge: ৳80 (ঢাকা সিটির ভেতরে)</p>
                                             </button>
@@ -342,21 +342,21 @@ export default function CheckoutPage() {
                                                 type="button"
                                                 onClick={() => setDeliveryArea('Outside Dhaka')}
                                                 className={`p-4 rounded-xl border-2 text-left transition-all ${deliveryArea === 'Outside Dhaka'
-                                                    ? 'border-indigo-600 bg-indigo-50 shadow-sm'
-                                                    : 'border-gray-100 hover:border-gray-200 bg-gray-50'
+                                                    ? 'border-primary bg-primary-light shadow-sm'
+                                                    : 'border-line hover:border-line/80 bg-gray-50'
                                                     }`}
                                             >
                                                 <div className="flex items-center justify-between mb-1">
-                                                    <span className={`text-sm font-black   tracking-tight ${deliveryArea === 'Outside Dhaka' ? 'text-indigo-600' : 'text-gray-700'}`}>
+                                                    <span className={`text-sm font-black   tracking-tight ${deliveryArea === 'Outside Dhaka' ? 'text-primary' : 'text-text'}`}>
                                                         Outside Dhaka
                                                     </span>
-                                                    {deliveryArea === 'Outside Dhaka' && <span className="text-indigo-600 font-bold">✓</span>}
+                                                    {deliveryArea === 'Outside Dhaka' && <span className="text-primary font-bold">✓</span>}
                                                 </div>
                                                 <p className="text-[10px] text-gray-500 font-bold   tracking-widest">Charge: ৳120 (ঢাকার বাইরে)</p>
                                             </button>
                                         </div>
                                         {fieldErrors.deliveryArea && (
-                                            <p className="mt-2 text-xs text-red-500 font-bold">{fieldErrors.deliveryArea}</p>
+                                            <p className="mt-2 text-xs text-error font-bold">{fieldErrors.deliveryArea}</p>
                                         )}
                                     </div>
                                     <div>
@@ -366,11 +366,11 @@ export default function CheckoutPage() {
                                             type="tel"
                                             value={shippingAddress.phone}
                                             onChange={(e) => setShippingAddress({ ...shippingAddress, phone: e.target.value })}
-                                            className={`rounded-xl border ${fieldErrors['shippingAddress.phone'] ? 'border-red-500' : 'border-gray-200'} focus:border-indigo-600 focus:ring-0`}
+                                            className={`rounded-xl border ${fieldErrors['shippingAddress.phone'] ? 'border-error' : 'border-line'} focus:border-primary focus:ring-0`}
                                             placeholder="017XXXXXXXX"
                                         />
                                         {fieldErrors['shippingAddress.phone'] && (
-                                            <p className="mt-1 text-xs text-red-500">{fieldErrors['shippingAddress.phone']}</p>
+                                            <p className="mt-1 text-xs text-error">{fieldErrors['shippingAddress.phone']}</p>
                                         )}
                                     </div>
                                     <div>
@@ -379,34 +379,34 @@ export default function CheckoutPage() {
                                             type="tel"
                                             value={shippingAddress.secondaryPhone}
                                             onChange={(e) => setShippingAddress({ ...shippingAddress, secondaryPhone: e.target.value })}
-                                            className={`rounded-xl border ${fieldErrors['shippingAddress.secondaryPhone'] ? 'border-red-500' : 'border-gray-200'} focus:border-indigo-600 focus:ring-0`}
+                                            className={`rounded-xl border ${fieldErrors['shippingAddress.secondaryPhone'] ? 'border-error' : 'border-line'} focus:border-primary focus:ring-0`}
                                             placeholder="018XXXXXXXX"
                                         />
                                         {fieldErrors['shippingAddress.secondaryPhone'] && (
-                                            <p className="mt-1 text-xs text-red-500">{fieldErrors['shippingAddress.secondaryPhone']}</p>
+                                            <p className="mt-1 text-xs text-error">{fieldErrors['shippingAddress.secondaryPhone']}</p>
                                         )}
                                     </div>
                                 </div>
 
-                                <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 mb-8 ring-1 ring-indigo-50 transition-all hover:shadow-md">
-                                    <h2 className="text-xl font-bold text-gray-700 mb-6 flex items-center gap-2">
-                                        <span className="h-6 w-6 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center text-xs">2</span>
+                                <div className="bg-white p-8 rounded-3xl shadow-sm border border-line mb-8 ring-1 ring-primary/10 transition-all hover:shadow-md">
+                                    <h2 className="text-xl font-bold text-text mb-6 flex items-center gap-2">
+                                        <span className="h-6 w-6 bg-primary-light text-primary rounded-full flex items-center justify-center text-xs">2</span>
                                         Advance Payment (100 BDT)
                                     </h2>
-                                    <div className="bg-indigo-50/50 p-6 rounded-2xl border border-indigo-100 flex flex-col md:flex-row gap-6 items-center">
+                                    <div className="bg-primary-light/50 p-6 rounded-2xl border border-primary/20 flex flex-col md:flex-row gap-6 items-center">
                                         <div className="flex-1">
-                                            <p className="text-indigo-900 font-bold text-sm mb-2">📲 পেমেন্ট নাম্বার (অ্যাডভান্স):</p>
-                                            <p className="text-xl font-black text-indigo-700 tracking-tighter">01620-919681</p>
+                                            <p className="text-dark font-bold text-sm mb-2">📲 পেমেন্ট নাম্বার (অ্যাডভান্স):</p>
+                                            <p className="text-xl font-black text-primary tracking-tighter">01620-919681</p>
                                             <p className="text-xs text-gray-500 font-medium mt-2   tracking-wider">বিকাশ / নগদ / রকেট (Send Money)</p>
                                         </div>
                                         <div className="w-full md:w-64">
-                                            <label className="block text-xs font-black text-indigo-600   tracking-widest mb-1">Enter TrxID here</label>
-                                            <p className="text-[10px] text-indigo-400 font-bold mb-2   tracking-tight">মেসেজে আসা TrxID নাম্বারটি দিন</p>
+                                            <label className="block text-xs font-black text-primary   tracking-widest mb-1">Enter TrxID here</label>
+                                            <p className="text-[10px] text-primary/60 font-bold mb-2   tracking-tight">মেসেজে আসা TrxID নাম্বারটি দিন</p>
                                             <Input
                                                 required
                                                 value={trxId}
                                                 onChange={(e) => setTrxId(e.target.value)}
-                                                className="rounded-xl border-indigo-300 uppercase focus:border-indigo-600 focus:ring-0 font-mono text-center   py-4 shadow-sm"
+                                                className="rounded-xl border-primary/40 uppercase focus:border-primary focus:ring-0 font-mono text-center   py-4 shadow-sm"
                                                 placeholder="Transaction ID"
                                             />
                                         </div>
@@ -418,7 +418,7 @@ export default function CheckoutPage() {
 
                         <div className="mt-6 space-y-4">
                             <div className="flex gap-3 items-start text-xs text-gray-400 font-medium leading-relaxed">
-                                <svg className="h-5 w-5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg className="h-5 w-5 text-primary/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                                 <p>Your order will remain in "PENDING" status until our team verifies the Transaction ID. Verification usually takes 1-2 hours.</p>
@@ -428,7 +428,7 @@ export default function CheckoutPage() {
                                     <span className="text-lg">📞</span> যোগাযোগ: 01620-919681
                                 </p>
                                 <p className="text-[11px] text-gray-500 font-medium leading-relaxed">
-                                    অর্ডার করতে কোনো অসুবিধা হলে দয়া করে এই নাম্বারে <span className="font-bold text-indigo-600 underline"> <Link href="https://wa.me/8801832087091?text=Hello%20I%20want%20to%20know%20more" target="_blank">
+                                    অর্ডার করতে কোনো অসুবিধা হলে দয়া করে এই নাম্বারে <span className="font-bold text-primary underline"> <Link href="https://wa.me/8801832087091?text=Hello%20I%20want%20to%20know%20more" target="_blank">
                                         +880 1832-087091
                                     </Link> </span> হোয়াটসঅ্যাপ করুন। আমাদের টিম দ্রুত আপনার সহায়তা করবে।
                                 </p>
@@ -449,7 +449,7 @@ export default function CheckoutPage() {
 
                     <div className="mt-10 lg:mt-0 lg:col-span-5">
                         <div className="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 sticky top-8 overflow-hidden">
-                            <div className="absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 bg-indigo-50 rounded-full opacity-50"></div>
+                            <div className="absolute top-0 right-0 -mt-4 -mr-4 h-24 w-24 bg-primary-light rounded-full opacity-50"></div>
                             <h2 className="text-xl font-bold text-gray-700 mb-6 relative">Order Summary</h2>
                             <div className="flow-root relative">
                                 <ul className="divide-y divide-gray-100">
@@ -460,9 +460,9 @@ export default function CheckoutPage() {
                                                     {item.image ? <img src={item.image} alt={item.name} className="h-full w-full object-cover" /> : <div className="h-6 w-6 text-gray-300">📦</div>}
                                                 </div>
                                                 <div className="space-y-0.5">
-                                                    <h3 className="text-sm font-bold text-gray-700   group-hover:text-indigo-600 transition-colors">{item.name}</h3>
+                                                    <h3 className="text-sm font-bold text-dark   group-hover:text-primary transition-colors">{item.name}</h3>
                                                     {colorName(item.selectedColor) && (
-                                                        <p className="text-[10px] text-blue-600 font-black tracking-widest uppercase">Color: {colorName(item.selectedColor)}</p>
+                                                        <p className="text-[10px] text-primary font-black tracking-widest uppercase">Color: {colorName(item.selectedColor)}</p>
                                                     )}
                                                     <p className="text-xs text-gray-500 font-medium">Quantity: {item.quantity}</p>
                                                 </div>
@@ -484,7 +484,7 @@ export default function CheckoutPage() {
                                 </div>
                                 <div className="flex justify-between pt-4 border-t border-gray-100">
                                     <p className="text-lg font-black text-gray-700  ">Total Payable</p>
-                                    <p className="text-xl font-black text-indigo-600">৳{total() + deliveryCharge}</p>
+                                    <p className="text-xl font-black text-primary">৳{total() + deliveryCharge}</p>
                                 </div>
                             </div>
 
@@ -494,7 +494,7 @@ export default function CheckoutPage() {
                                 disabled={loading || !deliveryArea}
                                 className={`w-full mt-8 py-7 rounded-2xl text-white font-black   tracking-widest transition-all shadow-lg ${!deliveryArea
                                     ? 'bg-gray-400 cursor-not-allowed'
-                                    : 'bg-indigo-600 hover:bg-indigo-700 hover:scale-[1.02] active:scale-[0.98] shadow-indigo-100'
+                                    : 'bg-primary hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98] shadow-primary/25'
                                     }`}
                             >
                                 {loading ? (

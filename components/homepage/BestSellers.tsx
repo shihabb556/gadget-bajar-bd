@@ -57,7 +57,7 @@ export default function BestSellers({ products }: { products: Product[] }) {
               <div className="h-1 w-8 bg-orange-500 rounded-full" />
               <span className="text-[10px] font-black text-orange-500 tracking-[0.2em] uppercase">Trending Now</span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-dark tracking-tight">
               Best Sellers
             </h2>
           </div>
@@ -65,13 +65,13 @@ export default function BestSellers({ products }: { products: Product[] }) {
           <div className="flex items-center gap-2">
             <button
               onClick={scrollPrev}
-              className="w-10 h-10 rounded-full bg-gray-100 hover:bg-blue-600 hover:text-white flex items-center justify-center text-gray-500 transition-all duration-300"
+              className="w-10 h-10 rounded-full bg-line hover:bg-primary hover:text-white flex items-center justify-center text-muted transition-all duration-300"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={scrollNext}
-              className="w-10 h-10 rounded-full bg-gray-100 hover:bg-blue-600 hover:text-white flex items-center justify-center text-gray-500 transition-all duration-300"
+              className="w-10 h-10 rounded-full bg-line hover:bg-primary hover:text-white flex items-center justify-center text-muted transition-all duration-300"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

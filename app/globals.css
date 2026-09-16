@@ -2,8 +2,8 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F7F7F7;
+  --foreground: #333333;
 }
 
 @theme inline {
@@ -13,11 +13,27 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==================== Brand Theme Tokens ==================== */
+@theme {
+  /* Primary / Brand */
+  --color-primary: #FF6800;
+  --color-primary-dark: #E65C00;
+  --color-primary-light: #FFF1E8;
+  --color-primary-soft: #FFE5D5;
+
+  /* Neutrals */
+  --color-dark: #111111;
+  --color-dark-soft: #1A1A1A;
+  --color-text: #333333;
+  --color-muted: #666666;
+  --color-surface: #FFFFFF;
+  --color-line: #E5E5E5;
+
+  /* Status */
+  --color-success: #16A34A;
+  --color-success-soft: #DCFCE7;
+  --color-error: #DC2626;
+  --color-error-soft: #FEE2E2;
 }
 
 body {
@@ -28,7 +44,7 @@ body {
 
 input {
   background-color: white;
-  color: #0a0a0a;
+  color: #111111;
 }
 
 button,
@@ -59,8 +75,8 @@ a {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(37, 99, 235, 0.15); }
-  50% { box-shadow: 0 0 40px rgba(37, 99, 235, 0.3); }
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 104, 0, 0.15); }
+  50% { box-shadow: 0 0 40px rgba(255, 104, 0, 0.3); }
 }
 
 @keyframes fade-up {

@@ -40,15 +40,15 @@ export default function ProductCard({ product }: ProductCardProps) {
         : 0;
 
     return (
-        <div className="group relative bg-white border-2 border border-gray-100 rounded-[2rem] flex flex-col overflow-hidden hover:shadow-2xl hover:shadow-blue-100/50 transition-all duration-500 hover:-translate-y-1">
+        <div className="group relative bg-white border-2 border border-line rounded-[2rem] flex flex-col overflow-hidden hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1">
             {/* Image Container */}
             <div className="aspect-square h-[120px] sm:h-[150px] md:h-[200px] bg-gray-50 relative overflow-hidden">
                 <div className="absolute top-4 left-4 z-20 flex flex-col gap-2">
                     {isNew && (
-                        <span className="bg-blue-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full   tracking-widest shadow-lg shadow-blue-200 w-fit">New</span>
+                        <span className="bg-primary text-white text-[10px] font-black px-2.5 py-1 rounded-full   tracking-widest shadow-lg shadow-primary/25 w-fit">New</span>
                     )}
                     {hasDiscount && (
-                        <span className="bg-red-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full   tracking-widest shadow-lg shadow-red-200 w-fit">-{discountPercentage}% Off</span>
+                        <span className="bg-error text-white text-[10px] font-black px-2.5 py-1 rounded-full   tracking-widest shadow-lg shadow-error/25 w-fit">-{discountPercentage}% Off</span>
                     )}
                 </div>
                 {product.images?.[0] ? (
@@ -65,9 +65,9 @@ export default function ProductCard({ product }: ProductCardProps) {
                 )}
 
                 {/* Overlay with Quick Info */}
-                <div className="absolute inset-0 bg-blue-600/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
+                <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                     <div className="bg-white/90 backdrop-blur-md p-3 rounded-full shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                        <Info className="h-5 w-5 text-blue-600" />
+                        <Info className="h-5 w-5 text-primary" />
                     </div>
                 </div>
             </div>
@@ -75,10 +75,10 @@ export default function ProductCard({ product }: ProductCardProps) {
             {/* Content Container */}
             <div className="flex-1 p-6 flex flex-col">
                 <div className="mb-1">
-                    <span className="text-[10px] font-black text-blue-500   tracking-[0.2em]">{product.category || 'GADGET'}</span>
+                    <span className="text-[10px] font-black text-muted   tracking-[0.2em]">{product.category || 'GADGET'}</span>
                 </div>
 
-                <h3 className="text-base font-bold text-gray-700 mb-2 leading-tight min-h-[2.5rem] line-clamp-2  tracking-tighter " >
+                <h3 className="text-base font-bold text-dark mb-2 leading-tight min-h-[2.5rem] line-clamp-2  tracking-tighter " >
                     <Link href={`/products/${product.slug}`}
                         className='text-sm sm:text-md'>
                         {product.name}
@@ -101,13 +101,13 @@ export default function ProductCard({ product }: ProductCardProps) {
                         {hasDiscount ? (
                             <div className="flex flex-col">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-sm md:text-xl font-black text-red-600 tracking-tighter">৳{discountPrice.toLocaleString()}</span>
+                                    <span className="text-sm md:text-xl font-black text-error tracking-tighter">৳{discountPrice.toLocaleString()}</span>
                                     <span className="text-[11px] font-bold text-gray-400 line-through decoration-1">৳{product.price.toLocaleString()}</span>
                                 </div>
-                                <p className="text-[9px] font-black text-green-600   tracking-tighter">Save ৳{(product.price - discountPrice).toLocaleString()}</p>
+                                <p className="text-[9px] font-black text-success   tracking-tighter">Save ৳{(product.price - discountPrice).toLocaleString()}</p>
                             </div>
                         ) : (
-                            <p className="text-sm md:text-xl font-black text-gray-700 tracking-tighter">৳{product.price.toLocaleString()}</p>
+                            <p className="text-sm md:text-xl font-black text-dark tracking-tighter">৳{product.price.toLocaleString()}</p>
                         )}
                     </div>
 
@@ -117,7 +117,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                         onClick={handleAddToCart}
                         disabled={product.stock <= 0}
                         className={`h-8 w-8 sm:h-11 sm:w-11 rounded-2xl flex items-center justify-center transition-all duration-300 shadow-lg ${product.stock > 0
-                            ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-blue-100 hover:scale-105 active:scale-95'
+                            ? 'bg-primary text-white hover:bg-primary-dark shadow-primary/30 hover:scale-105 active:scale-95'
                             : 'bg-gray-100 text-gray-400 cursor-not-allowed shadow-none'
                             }`}
                     >

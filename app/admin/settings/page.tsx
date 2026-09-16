@@ -129,7 +129,7 @@ export default function AdminSettingsPage() {
                             <label className="inline-flex items-center">
                                 <input
                                     type="radio"
-                                    className="form-radio h-4 w-4 text-indigo-600"
+                                    className="form-radio h-4 w-4 text-primary"
                                     name="advanceOption"
                                     value="Unpaid"
                                     checked={advanceOption === 'Unpaid'}
@@ -140,7 +140,7 @@ export default function AdminSettingsPage() {
                             <label className="inline-flex items-center">
                                 <input
                                     type="radio"
-                                    className="form-radio h-4 w-4 text-indigo-600"
+                                    className="form-radio h-4 w-4 text-primary"
                                     name="advanceOption"
                                     value="Paid"
                                     checked={advanceOption === 'Paid'}

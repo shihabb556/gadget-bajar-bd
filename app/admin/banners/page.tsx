@@ -174,13 +174,13 @@ export default function AdminBannersPage() {
                                         onClick={() => toggleStatus(banner._id, banner.isActive)}
                                         title={banner.isActive ? 'Deactivate' : 'Activate'}
                                     >
-                                        {banner.isActive ? <Eye className="w-4 h-4 text-green-600" /> : <EyeOff className="w-4 h-4 text-gray-400" />}
+                                        {banner.isActive ? <Eye className="w-4 h-4 text-success" /> : <EyeOff className="w-4 h-4 text-muted" />}
                                     </Button>
                                     <Button
                                         variant="ghost"
                                         size="sm"
                                         onClick={() => deleteBanner(banner._id)}
-                                        className="text-red-600 hover:text-red-700"
+                                        className="text-error hover:text-error/80"
                                     >
                                         <Trash2 className="w-4 h-4" />
                                     </Button>

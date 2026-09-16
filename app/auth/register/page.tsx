@@ -62,12 +62,12 @@ export default function RegisterPage() {
         <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
             <div className="w-full max-w-md space-y-8">
                 <div>
-                    <h2 className="mt-6 text-center text-xl font-extrabold text-gray-700">
+                    <h2 className="mt-6 text-center text-xl font-extrabold text-text">
                         Create your account
                     </h2>
                     <p className="mt-2 text-center text-sm text-gray-600">
                         Or{' '}
-                        <Link href="/auth/login" className="font-medium text-indigo-600 hover:text-indigo-500">
+                        <Link href="/auth/login" className="font-medium text-primary hover:text-primary-dark">
                             sign in to your existing account
                         </Link>
                     </p>
@@ -81,13 +81,13 @@ export default function RegisterPage() {
                                 name="name"
                                 type="text"
                                 required
-                                className={`relative block w-full appearance-none rounded-md border ${fieldErrors.name ? 'border-red-500' : 'border-gray-300'} py-2 text-gray-700 placeholder-gray-500 focus:ring-indigo-500 sm:text-sm`}
+                                className={`relative block w-full appearance-none rounded-md border ${fieldErrors.name ? 'border-error' : 'border-line'} py-2 text-text placeholder-muted focus:ring-primary sm:text-sm`}
                                 placeholder="Full Name"
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                             />
                             {fieldErrors.name && (
-                                <p className="mt-1 text-xs text-red-500">{fieldErrors.name}</p>
+                                <p className="mt-1 text-xs text-error">{fieldErrors.name}</p>
                             )}
                         </div>
                         <div className="mb-4">
@@ -98,13 +98,13 @@ export default function RegisterPage() {
                                 type="email"
                                 autoComplete="email"
                                 required
-                                className={`relative block w-full appearance-none border ${fieldErrors.email ? 'border-red-500' : 'border-gray-300'} px-3 py-2 text-gray-700 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm`}
+                                className={`relative block w-full appearance-none border ${fieldErrors.email ? 'border-error' : 'border-line'} px-3 py-2 text-text placeholder-muted focus:z-10 focus:border-primary focus:outline-none focus:ring-primary sm:text-sm`}
                                 placeholder="Email address"
                                 value={formData.email}
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             />
                             {fieldErrors.email && (
-                                <p className="mt-1 text-xs text-red-500">{fieldErrors.email}</p>
+                                <p className="mt-1 text-xs text-error">{fieldErrors.email}</p>
                             )}
                         </div>
                         <div>
@@ -115,26 +115,26 @@ export default function RegisterPage() {
                                 type="password"
                                 autoComplete="new-password"
                                 required
-                                className={`relative block w-full appearance-none rounded-md border ${fieldErrors.password ? 'border-red-500' : 'border-gray-300'} px-3 py-2 text-gray-700 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm`}
+                                className={`relative block w-full appearance-none rounded-md border ${fieldErrors.password ? 'border-error' : 'border-line'} px-3 py-2 text-text placeholder-muted focus:z-10 focus:border-primary focus:outline-none focus:ring-primary sm:text-sm`}
                                 placeholder="Password"
                                 value={formData.password}
                                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                             />
                             {fieldErrors.password && (
-                                <p className="mt-1 text-xs text-red-500">{fieldErrors.password}</p>
+                                <p className="mt-1 text-xs text-error">{fieldErrors.password}</p>
                             )}
                         </div>
                     </div>
 
                     {error && (
-                        <div className="text-red-500 text-sm text-center">{error}</div>
+                        <div className="text-error text-sm text-center">{error}</div>
                     )}
 
                     <div>
                         <Button
                             type="submit"
                             disabled={loading}
-                            className="group relative flex w-full justify-center rounded-md border border-transparent bg-indigo-600 py-2 px-4 text-sm font-medium text-white! hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                            className="group relative flex w-full justify-center rounded-md border border-transparent bg-primary py-2 px-4 text-sm font-medium text-white! hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                         >
                             {loading ? 'Creating account...' : 'Sign up'}
                         </Button>

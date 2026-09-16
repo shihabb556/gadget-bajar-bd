@@ -30,34 +30,34 @@ const variantConfig: Record<ModalVariant, {
     headerGradient: string;
 }> = {
     info: {
-        icon: <Info className="w-6 h-6 text-blue-600" />,
-        iconBg: 'bg-blue-100',
-        titleColor: 'text-blue-700',
-        headerGradient: 'from-blue-50 to-indigo-50',
+        icon: <Info className="w-6 h-6 text-primary" />,
+        iconBg: 'bg-primary-light',
+        titleColor: 'text-primary',
+        headerGradient: 'from-primary-light to-white',
     },
     success: {
-        icon: <CheckCircle className="w-6 h-6 text-emerald-600" />,
-        iconBg: 'bg-emerald-100',
-        titleColor: 'text-emerald-700',
-        headerGradient: 'from-emerald-50 to-green-50',
+        icon: <CheckCircle className="w-6 h-6 text-success" />,
+        iconBg: 'bg-success-soft',
+        titleColor: 'text-success',
+        headerGradient: 'from-success-soft to-white',
     },
     error: {
-        icon: <XCircle className="w-6 h-6 text-red-600" />,
-        iconBg: 'bg-red-100',
-        titleColor: 'text-red-700',
-        headerGradient: 'from-red-50 to-rose-50',
+        icon: <XCircle className="w-6 h-6 text-error" />,
+        iconBg: 'bg-error-soft',
+        titleColor: 'text-error',
+        headerGradient: 'from-error-soft to-white',
     },
     warning: {
-        icon: <AlertTriangle className="w-6 h-6 text-amber-600" />,
-        iconBg: 'bg-amber-100',
-        titleColor: 'text-amber-700',
-        headerGradient: 'from-amber-50 to-yellow-50',
+        icon: <AlertTriangle className="w-6 h-6 text-primary" />,
+        iconBg: 'bg-primary-soft',
+        titleColor: 'text-primary',
+        headerGradient: 'from-primary-soft to-white',
     },
     confirm: {
-        icon: <AlertTriangle className="w-6 h-6 text-orange-600" />,
-        iconBg: 'bg-orange-100',
-        titleColor: 'text-orange-700',
-        headerGradient: 'from-orange-50 to-amber-50',
+        icon: <AlertTriangle className="w-6 h-6 text-primary" />,
+        iconBg: 'bg-primary-light',
+        titleColor: 'text-primary',
+        headerGradient: 'from-primary-light to-white',
     },
 };
 
@@ -175,10 +175,10 @@ export default function Modal({
                                 onClick={action.onClick}
                                 disabled={action.disabled}
                                 className={`px-4 py-2 rounded-lg cursor-pointer text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${action.variant === 'danger'
-                                    ? 'bg-red-600 hover:bg-red-700 text-white focus:ring-red-500'
+                                    ? 'bg-error hover:bg-error/90 text-white focus:ring-error'
                                     : action.variant === 'ghost'
-                                        ? 'bg-white hover:bg-gray-100 text-gray-700 border-2 border-gray-200 focus:ring-gray-300'
-                                        : 'bg-indigo-600 hover:bg-indigo-700 text-white focus:ring-indigo-500'
+                                        ? 'bg-white hover:bg-gray-100 text-text border-2 border-line focus:ring-line'
+                                        : 'bg-primary hover:bg-primary-dark text-white focus:ring-primary'
                                     }`}
                             >
                                 {action.label}

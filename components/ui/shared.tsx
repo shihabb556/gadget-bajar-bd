@@ -14,10 +14,10 @@ export interface ButtonProps
 }
 
 const buttonVariants = {
-    default: "bg-[#3949AB] text-white hover:bg-[#3949AB]/90 shadow-md",
-    destructive: "bg-red-600 text-white hover:bg-red-700",
-    outline: "border-2 border-[#3949AB] bg-transparent text-[#3949AB] hover:bg-gray-50 font-bold",
-    ghost: "hover:bg-gray-100 text-gray-600",
+    default: "bg-primary text-white hover:bg-primary-dark shadow-md",
+    destructive: "bg-error text-white hover:bg-error/90",
+    outline: "border-2 border-primary bg-transparent text-primary hover:bg-primary-light font-bold",
+    ghost: "hover:bg-line text-text",
 }
 
 const buttonSizes = {

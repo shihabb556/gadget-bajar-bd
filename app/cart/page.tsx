@@ -24,18 +24,18 @@ export default function CartPage() {
             <Navbar />
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <h1 className="text-xl font-bold text-gray-700 mb-8">Shopping Cart</h1>
+                <h1 className="text-xl font-bold text-dark mb-8">Shopping Cart</h1>
 
                 {items.length === 0 ? (
-                    <div className="bg-white rounded-[2rem] shadow-xl shadow-blue-100/50 p-12 text-center border border-gray-100">
-                        <div className="h-24 w-24 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                    <div className="bg-white rounded-[2rem] shadow-xl shadow-primary/10 p-12 text-center border border-line">
+                        <div className="h-24 w-24 bg-primary-light text-primary rounded-3xl flex items-center justify-center mx-auto mb-6">
                             <ShoppingBag className="h-12 w-12" />
                         </div>
-                        <h2 className="text-xl font-black text-gray-700   italic mb-2">Your cart is empty</h2>
-                        <p className="text-gray-500 font-medium mb-8">Looks like you haven't added any tech to your list yet.</p>
+                        <h2 className="text-xl font-black text-dark   italic mb-2">Your cart is empty</h2>
+                        <p className="text-muted font-medium mb-8">Looks like you haven't added any tech to your list yet.</p>
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <Link href="/" className="w-full sm:w-auto">
-                                <Button className="w-full sm:px-8 py-6 h-auto rounded-2xl bg-blue-600 hover:bg-blue-700 font-black   text-xs tracking-[0.2em]">Continue Shopping</Button>
+                                <Button className="w-full sm:px-8 py-6 h-auto rounded-2xl bg-primary hover:bg-primary-dark font-black   text-xs tracking-[0.2em]">Continue Shopping</Button>
                             </Link>
                             <Link href="/track-order" className="w-full sm:w-auto">
                                 <Button variant="outline" className="w-full sm:px-8 py-6 h-auto rounded-2xl border-2 font-black   text-xs tracking-[0.2em] gap-2">
@@ -70,7 +70,7 @@ export default function CartPage() {
                                                     <p className="ml-4">৳{item.price * item.quantity}</p>
                                                 </div>
                                                 {colorName(item.selectedColor) && (
-                                                    <p className="mt-1 text-xs text-blue-600 font-bold tracking-widest uppercase">Color: {colorName(item.selectedColor)}</p>
+                                                    <p className="mt-1 text-xs text-primary font-bold tracking-widest uppercase">Color: {colorName(item.selectedColor)}</p>
                                                 )}
                                                 <p className="mt-1 text-sm text-gray-500">Unit Price: ৳{item.price}</p>
                                             </div>
@@ -98,7 +98,7 @@ export default function CartPage() {
                                                     variant="ghost"
                                                     size="sm"
                                                     onClick={() => removeFromCart(item._id, item.selectedColor)}
-                                                    className="text-red-600 hover:text-red-700 hover:bg-red-50 font-bold"
+                                                    className="text-error hover:text-error/80 hover:bg-error-soft font-bold"
                                                 >
                                                     <Trash2 className="w-4 h-4 mr-1" /> Remove
                                                 </Button>

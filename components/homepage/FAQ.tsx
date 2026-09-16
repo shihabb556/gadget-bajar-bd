@@ -39,14 +39,14 @@ export default function FAQ() {
         {/* Section Header */}
         <div className="text-center mb-10">
           <div className="flex items-center justify-center gap-2 mb-3">
-            <div className="h-1 w-8 bg-blue-600 rounded-full" />
-            <span className="text-[10px] font-black text-blue-600 tracking-[0.2em] uppercase">FAQ</span>
-            <div className="h-1 w-8 bg-blue-600 rounded-full" />
+            <div className="h-1 w-8 bg-primary rounded-full" />
+            <span className="text-[10px] font-black text-primary tracking-[0.2em] uppercase">FAQ</span>
+            <div className="h-1 w-8 bg-primary rounded-full" />
           </div>
-          <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-dark tracking-tight">
             Frequently Asked Questions
           </h2>
-          <p className="text-sm text-gray-400 mt-2 font-medium">
+          <p className="text-sm text-muted mt-2 font-medium">
             Everything you need to know about shopping with us
           </p>
         </div>
@@ -58,18 +58,18 @@ export default function FAQ() {
               key={i}
               className={`border rounded-2xl transition-all duration-300 ${
                 openIndex === i
-                  ? 'border-blue-200 shadow-lg shadow-blue-50'
-                  : 'border-gray-100 hover:border-gray-200'
+                  ? 'border-primary/40 shadow-lg shadow-primary-light'
+                  : 'border-line hover:border-line/80'
               }`}
             >
               <button
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="w-full flex items-center justify-between p-5 text-left"
               >
-                <span className="text-sm font-bold text-gray-800 pr-4">{faq.q}</span>
+                <span className="text-sm font-bold text-text pr-4">{faq.q}</span>
                 <ChevronDown
                   className={`w-5 h-5 text-gray-400 flex-shrink-0 transition-transform duration-300 ${
-                    openIndex === i ? 'rotate-180 text-blue-600' : ''
+                    openIndex === i ? 'rotate-180 text-primary' : ''
                   }`}
                 />
               </button>
@@ -78,7 +78,7 @@ export default function FAQ() {
                   openIndex === i ? 'max-h-40 pb-5' : 'max-h-0'
                 }`}
               >
-                <p className="px-5 text-sm text-gray-500 leading-relaxed">{faq.a}</p>
+                <p className="px-5 text-sm text-muted leading-relaxed">{faq.a}</p>
               </div>
             </div>
           ))}

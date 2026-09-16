@@ -26,7 +26,7 @@ export default function FlashSale() {
   }, []);
 
   return (
-    <section className="py-12 bg-gradient-to-r from-orange-500 via-red-500 to-orange-500 animate-gradient relative overflow-hidden">
+    <section className="py-12 bg-dark animate-gradient relative overflow-hidden">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMSI+PHBhdGggZD0iTTM2IDM0djItSDJ2LTJoMzRtNC00SDJ2MmgzOHpNMzYgMjZ2MkgydjJoMzRtNC00SDJ2MmgzOHoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-20" />
@@ -60,7 +60,7 @@ export default function FlashSale() {
           {/* Right: CTA */}
           <Link
             href="/shop?category=flash-sale"
-            className="group inline-flex items-center gap-2 bg-white text-orange-600 px-8 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+            className="group inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-primary/30 hover:bg-primary-dark hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
           >
             Shop Now
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -75,7 +75,9 @@ function TimeBlock({ value, label }: { value: number; label: string }) {
   return (
     <div className="text-center">
       <div className="bg-white rounded-2xl w-16 h-16 md:w-20 md:h-20 flex items-center justify-center shadow-xl">
-        <span className="text-2xl md:text-3xl font-extrabold text-orange-600">
+
+
+        <span className="text-2xl md:text-3xl font-extrabold text-primary">
           {String(value).padStart(2, '0')}
         </span>
       </div>

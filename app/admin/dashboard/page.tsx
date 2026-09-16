@@ -28,10 +28,10 @@ interface RecentOrder {
 }
 
 const STATUS_STYLES: Record<string, string> = {
-    PENDING: 'bg-amber-100 text-amber-700',
-    PROCESSING: 'bg-blue-100 text-blue-700',
-    DELIVERED: 'bg-emerald-100 text-emerald-700',
-    CANCELLED: 'bg-red-100 text-red-700',
+    PENDING: 'bg-primary-soft text-primary',
+    PROCESSING: 'bg-primary-light text-primary',
+    DELIVERED: 'bg-success-soft text-success',
+    CANCELLED: 'bg-error-soft text-error',
 };
 
 const STATUS_ICONS: Record<string, React.ReactNode> = {
@@ -91,50 +91,50 @@ export default function DashboardPage() {
         {
             label: 'Total Sales',
             value: stats?.totalSales !== undefined ? `৳${stats.totalSales.toLocaleString()}` : '—',
-            icon: <TrendingUp className="w-5 h-5 text-blue-600" />,
-            bg: 'bg-blue-50',
-            border: 'border-blue-100',
-            iconBg: 'bg-blue-100',
+            icon: <TrendingUp className="w-5 h-5 text-primary" />,
+            bg: 'bg-primary-light',
+            border: 'border-primary/20',
+            iconBg: 'bg-primary-soft',
         },
         {
             label: 'Total Orders',
             value: stats?.totalOrders?.toLocaleString() ?? '—',
-            icon: <ShoppingCart className="w-5 h-5 text-indigo-600" />,
-            bg: 'bg-indigo-50',
-            border: 'border-indigo-100',
-            iconBg: 'bg-indigo-100',
+            icon: <ShoppingCart className="w-5 h-5 text-dark" />,
+            bg: 'bg-line',
+            border: 'border-line',
+            iconBg: 'bg-line',
         },
         {
             label: 'Total Products',
             value: stats?.totalProducts?.toLocaleString() ?? '—',
-            icon: <Package className="w-5 h-5 text-emerald-600" />,
-            bg: 'bg-emerald-50',
-            border: 'border-emerald-100',
-            iconBg: 'bg-emerald-100',
+            icon: <Package className="w-5 h-5 text-success" />,
+            bg: 'bg-success-soft',
+            border: 'border-success/20',
+            iconBg: 'bg-success-soft',
         },
         {
             label: 'Total Users',
             value: stats?.totalUsers?.toLocaleString() ?? '—',
-            icon: <Users className="w-5 h-5 text-orange-600" />,
-            bg: 'bg-orange-50',
-            border: 'border-orange-100',
-            iconBg: 'bg-orange-100',
+            icon: <Users className="w-5 h-5 text-primary" />,
+            bg: 'bg-primary-light',
+            border: 'border-primary/20',
+            iconBg: 'bg-primary-soft',
         },
         {
             label: 'Cancelled Orders',
             value: stats?.cancelledOrders?.toLocaleString() ?? '—',
-            icon: <XCircle className="w-5 h-5 text-red-600" />,
-            bg: 'bg-red-50',
-            border: 'border-red-100',
-            iconBg: 'bg-red-100',
+            icon: <XCircle className="w-5 h-5 text-error" />,
+            bg: 'bg-error-soft',
+            border: 'border-error/20',
+            iconBg: 'bg-error-soft',
         },
         {
             label: 'Pending Orders',
             value: stats?.pendingOrders?.toLocaleString() ?? '—',
-            icon: <Clock className="w-5 h-5 text-amber-600" />,
-            bg: 'bg-amber-50',
-            border: 'border-amber-100',
-            iconBg: 'bg-amber-100',
+            icon: <Clock className="w-5 h-5 text-primary" />,
+            bg: 'bg-primary-light',
+            border: 'border-primary/20',
+            iconBg: 'bg-primary-soft',
         },
     ];
 
@@ -159,8 +159,8 @@ export default function DashboardPage() {
                                 key={range.id}
                                 onClick={() => setDateRange(range.id)}
                                 className={`px-3 py-1.5 text-[10px] font-black uppercase tracking-widest rounded-md transition-all ${dateRange === range.id
-                                    ? 'bg-indigo-600 text-white shadow-md'
-                                    : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'
+                                    ? 'bg-primary text-white shadow-md'
+                                    : 'text-muted hover:text-text hover:bg-gray-50'
                                     }`}
                             >
                                 {range.label}
@@ -205,7 +205,7 @@ export default function DashboardPage() {
                     <h3 className="text-base font-bold text-gray-800">Recent Orders</h3>
                     <Link
                         href="/admin/orders"
-                        className="text-xs font-bold text-indigo-600 hover:text-indigo-800   tracking-wider"
+                        className="text-xs font-bold text-primary hover:text-primary-dark   tracking-wider"
                     >
                         View All →
                     </Link>
@@ -246,7 +246,7 @@ export default function DashboardPage() {
                                         <td className="px-6 py-4">
                                             <Link
                                                 href={`/admin/orders?orderId=${order._id}`}
-                                                className="text-xs font-mono font-bold text-indigo-600 hover:text-indigo-800"
+                                                className="text-xs font-mono font-bold text-primary hover:text-primary-dark"
                                             >
                                                 ...{order._id.slice(-6).toUpperCase()}
                                             </Link>

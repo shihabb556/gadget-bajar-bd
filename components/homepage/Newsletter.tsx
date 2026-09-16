@@ -19,13 +19,13 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="py-16 bg-[#F8FAFC]">
+    <section className="py-16 bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative bg-gradient-to-r from-blue-600 to-blue-700 rounded-3xl overflow-hidden">
+        <div className="relative bg-dark rounded-3xl overflow-hidden">
           {/* Background decorative elements */}
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className="absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-blue-400/20 rounded-full blur-3xl" />
+            <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-primary/20 rounded-full blur-3xl" />
           </div>
 
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between p-8 md:p-12 lg:p-16 gap-8">
@@ -34,7 +34,7 @@ export default function Newsletter() {
               <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-3 tracking-tight">
                 Stay in the Loop
               </h2>
-              <p className="text-blue-100 text-sm md:text-base max-w-md">
+              <p className="text-white/60 text-sm md:text-base max-w-md">
                 Get the latest deals, new arrivals, and exclusive offers delivered straight to your inbox.
               </p>
             </div>
@@ -49,12 +49,12 @@ export default function Newsletter() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
-                  className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-blue-200 text-sm focus:outline-none focus:bg-white/20 focus:border-white/40 transition-all"
+                  className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/50 text-sm focus:outline-none focus:bg-white/20 focus:border-primary/50 transition-all"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap"
+                className="inline-flex items-center gap-2 bg-primary text-white px-6 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg hover:bg-primary-dark hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap"
               >
                 {submitted ? (
                   <>

@@ -105,7 +105,7 @@ function OrderSuccessContent() {
     };
 
     if (loading) return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 text-indigo-600">
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 text-primary">
             <div className="flex flex-col items-center gap-4">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-current"></div>
                 <p className="font-bold   tracking-widest text-xs">Generating Your Receipt...</p>
@@ -119,16 +119,16 @@ function OrderSuccessContent() {
 
             <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
                 <div className="mb-8 flex justify-center">
-                    <div className="h-24 w-24 bg-green-100 rounded-full flex items-center justify-center text-green-600 ring-8 ring-green-50">
+                    <div className="h-24 w-24 bg-success-soft rounded-full flex items-center justify-center text-success ring-8 ring-success-soft/50">
                         <CheckCircle className="h-12 w-12 animate-pulse" />
                     </div>
                 </div>
 
-                <h1 className="text-xl font-black text-gray-700 tracking-tight   italic mb-2">Order Confirmed!</h1>
+                <h1 className="text-xl font-black text-dark tracking-tight   italic mb-2">Order Confirmed!</h1>
                 <p className="text-gray-500 font-medium mb-4">Your e-receipt is being generated and will download automatically.</p>
 
-                <div className="bg-amber-50 border border-amber-100 p-3 rounded-xl inline-block mb-10">
-                    <p className="text-[10px] font-bold text-amber-700   tracking-widest">
+                <div className="bg-primary-light border border-primary/20 p-3 rounded-xl inline-block mb-10">
+                    <p className="text-[10px] font-bold text-text   tracking-widest">
                         Note: Please keep this receipt for verification during delivery.
                     </p>
                 </div>
@@ -138,7 +138,7 @@ function OrderSuccessContent() {
                         size="lg"
                         onClick={downloadSummary}
                         disabled={downloading}
-                        className="rounded-2xl gap-2 font-black   tracking-widest text-xs h-14 shadow-lg shadow-indigo-100 min-w-[240px]"
+                        className="rounded-2xl gap-2 font-black   tracking-widest text-xs h-14 shadow-lg shadow-primary/25 min-w-[240px]"
                     >
                         {downloading ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -163,17 +163,17 @@ function OrderSuccessContent() {
                     className="bg-white p-12 rounded-[3rem] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] border border-gray-100 text-left overflow-hidden relative"
                 >
                     {/* Watermark/Background Decoration */}
-                    <div className="absolute -top-10 -right-10 w-64 h-64 bg-indigo-50 rounded-full opacity-30 pointer-events-none"></div>
-                    <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-green-50 rounded-full opacity-30 pointer-events-none"></div>
+                    <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary-light rounded-full opacity-30 pointer-events-none"></div>
+                    <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-success-soft rounded-full opacity-30 pointer-events-none"></div>
 
                     {/* Receipt Header */}
-                    <div className="flex flex-col md:flex-row justify-between items-start gap-6 border-b-4 border-blue-600 pb-8">
+                    <div className="flex flex-col md:flex-row justify-between items-start gap-6 border-b-4 border-primary pb-8">
                         <div className="space-y-2">
-                            <h1 className="text-xl font-black text-blue-600 italic tracking-tighter   leading-none">
-                                ELECTRO<br /> <span className="text-blue-500">MART</span>
+                            <h1 className="text-xl font-black text-primary italic tracking-tighter   leading-none">
+                                ELECTRO<br /> <span className="text-primary/70">MART</span>
 
                             </h1>
-                            <div className="inline-block bg-blue-600 px-3 py-1 rounded-full">
+                            <div className="inline-block bg-primary px-3 py-1 rounded-full">
                                 <p className="text-[10px] font-black text-white   tracking-[0.2em]">Official Order Summary</p>
                             </div>
                         </div>
@@ -226,7 +226,7 @@ function OrderSuccessContent() {
                     </div>
 
                     {/* Total Footer */}
-                    <div className="bg-blue-600 p-8 rounded-[2rem] text-white shadow-xl shadow-blue-100 flex flex-col sm:flex-row justify-between items-center gap-6">
+                    <div className="bg-primary p-8 rounded-[2rem] text-white shadow-xl shadow-primary/25 flex flex-col sm:flex-row justify-between items-center gap-6">
                         <div className="space-y-1 text-center sm:text-left">
                             <p className="text-[10px] font-black   tracking-[0.3em] opacity-80">Total Payable Amount</p>
                             {order && <p className="text-xl font-bold italic">Status: <span className="underline decoration-2 underline-offset-4">{order.status}</span></p>}
@@ -237,7 +237,7 @@ function OrderSuccessContent() {
                     </div>
 
                     <div className="mt-12 pt-8 border-t border-dashed border-gray-100 flex flex-col items-center relative z-10 text-center">
-                        <div className="h-10 w-10 bg-indigo-50 rounded-full flex items-center justify-center text-indigo-600 mb-4">
+                        <div className="h-10 w-10 bg-primary-light rounded-full flex items-center justify-center text-primary mb-4">
                             <CheckCircle className="h-5 w-5" />
                         </div>
                         <p className="text-[11px] text-gray-400 font-black   tracking-[0.2em] mb-2 leading-relaxed">
@@ -254,14 +254,14 @@ function OrderSuccessContent() {
                     <Button
                         variant="ghost"
                         onClick={() => router.push('/')}
-                        className="gap-2 font-bold text-gray-500 hover:text-indigo-600 rounded-xl transition-all"
+                        className="gap-2 font-bold text-muted hover:text-primary rounded-xl transition-all"
                     >
                         Continue Shopping <ArrowRight className="h-4 w-4" />
                     </Button>
                     <Button
                         variant="ghost"
                         onClick={() => router.push('/track-order')}
-                        className="gap-2 font-bold text-gray-500 hover:text-indigo-600 rounded-xl transition-all"
+                        className="gap-2 font-bold text-muted hover:text-primary rounded-xl transition-all"
                     >
                         Track My Order <ArrowRight className="h-4 w-4" />
                     </Button>
@@ -273,7 +273,7 @@ function OrderSuccessContent() {
 
 export default function OrderSuccessPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-gray-50 text-indigo-600   font-black tracking-widest text-xs">Loading Secure Receipt...</div>}>
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-gray-50 text-primary   font-black tracking-widest text-xs">Loading Secure Receipt...</div>}>
             <OrderSuccessContent />
         </Suspense>
     );

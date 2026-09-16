@@ -98,9 +98,7 @@ export default function TrackOrderPage() {
                 <div className="text-center mb-12">
                     <h1 className="text-xl font-black text-gray-700 tracking-tight   italic mb-4">Track Your Order</h1>
                     <p className="text-gray-500 font-medium">Enter your Order ID to see real-time status updates.</p>
-                </div>
-
-                <div className="bg-white p-6 rounded-3xl shadow-xl shadow-blue-100/50 border border-gray-100 mb-8">
+                </div>                                <div className="bg-white p-6 rounded-3xl shadow-xl shadow-primary/10 border border-line mb-8">
                     <form onSubmit={handleTrack} className="flex flex-col md:flex-row gap-4">
                         <div className="flex-1 relative">
                             <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
@@ -109,7 +107,7 @@ export default function TrackOrderPage() {
                             <input
                                 type="text"
                                 placeholder="Enter Order ID (e.g. 5f7d2b...)"
-                                className="w-full bg-gray-50 border-gray-100 focus:bg-white focus:border-blue-500 focus:ring-0 rounded-2xl pl-12 pr-4 py-4 text-sm font-bold transition-all"
+                                className="w-full bg-gray-50 border-line focus:bg-white focus:border-primary focus:ring-0 rounded-2xl pl-12 pr-4 py-4 text-sm font-bold transition-all"
                                 value={orderId}
                                 onChange={(e) => setOrderId(e.target.value)}
                             />
@@ -117,14 +115,14 @@ export default function TrackOrderPage() {
                         <Button
                             type="submit"
                             disabled={loading}
-                            className="px-10 py-4 h-auto rounded-2xl bg-blue-600 hover:bg-blue-700 font-black   tracking-widest text-xs"
+                            className="px-10 py-4 h-auto rounded-2xl bg-primary hover:bg-primary-dark font-black   tracking-widest text-xs"
                         >
                             {loading ? 'Searching...' : 'Track Now'}
                         </Button>
                     </form>
 
                     {error && (
-                        <div className="mt-4 p-4 bg-red-50 text-red-600 rounded-xl text-sm font-bold text-center border border-red-100">
+                        <div className="mt-4 p-4 bg-error-soft text-error rounded-xl text-sm font-bold text-center border border-error/20">
                             {error}
                         </div>
                     )}
@@ -157,7 +155,7 @@ export default function TrackOrderPage() {
                                 <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
                                     <div>
                                         <p className="text-xs font-black text-gray-400   tracking-widest mb-1">Order Status</p>
-                                        <h2 className="text-xl font-black text-gray-700   italic underline decoration-blue-500 decoration-4">
+                                        <h2 className="text-xl font-black text-dark   italic underline decoration-primary decoration-4">
                                             {order.status}
                                         </h2>
                                     </div>
@@ -171,7 +169,7 @@ export default function TrackOrderPage() {
                                     {/* Timeline Line */}
                                     <div className="absolute top-1/2 left-0 w-full h-1 bg-gray-100 -translate-y-1/2 hidden md:block"></div>
                                     <div
-                                        className="absolute top-1/2 left-0 h-1 bg-blue-600 -translate-y-1/2 transition-all duration-1000 hidden md:block"
+                                        className="absolute top-1/2 left-0 h-1 bg-primary -translate-y-1/2 transition-all duration-1000 hidden md:block"
                                         style={{ width: `${((getStatusStep(order.status) - 1) / 2) * 100}%` }}
                                     ></div>
 
@@ -184,14 +182,14 @@ export default function TrackOrderPage() {
                                                 <div key={step} className="flex flex-row md:flex-col items-center gap-4 md:gap-4 flex-1">
                                                     <div className={`
                                                         h-12 w-12 rounded-2xl flex items-center justify-center z-10 transition-all duration-500
-                                                        ${isActive ? 'bg-blue-600 text-white shadow-lg shadow-blue-200 scale-110' : 'bg-gray-100 text-gray-400'}
+                                                        ${isActive ? 'bg-primary text-white shadow-lg shadow-primary/30 scale-110' : 'bg-gray-100 text-muted'}
                                                     `}>
                                                         {idx === 0 && <Clock className="h-6 w-6" />}
                                                         {idx === 1 && <Package className="h-6 w-6" />}
                                                         {idx === 2 && <MapPin className="h-6 w-6" />}
                                                     </div>
                                                     <div className="text-left md:text-center">
-                                                        <p className={`text-xs font-black   tracking-widest ${isActive ? 'text-blue-600' : 'text-gray-400'}`}>
+                                                        <p className={`text-xs font-black   tracking-widest ${isActive ? 'text-primary' : 'text-muted'}`}>
                                                             {step}
                                                         </p>
                                                         <p className="text-[10px] text-gray-500 font-medium">
@@ -228,7 +226,7 @@ export default function TrackOrderPage() {
                                         ))}
                                         <div className="pt-4 flex justify-between items-center border-t-2 border-dashed border-gray-100">
                                             <p className="text-xs font-black text-gray-400   tracking-widest">Total Amount</p>
-                                            <p className="text-xl font-black text-blue-600">৳{order.totalAmount}</p>
+                                            <p className="text-xl font-black text-primary">৳{order.totalAmount}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -237,12 +235,12 @@ export default function TrackOrderPage() {
                                     <h3 className="text-lg font-black text-gray-700   italic mb-6">Payment & Shipping</h3>
                                     <div className="space-y-6">
                                         <div className="flex items-center gap-4 hover:translate-x-1 transition-transform">
-                                            <div className={`h-12 w-12 rounded-2xl flex items-center justify-center ${order.paymentStatus?.advancePaid ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
+                                            <div className={`h-12 w-12 rounded-2xl flex items-center justify-center ${order.paymentStatus?.advancePaid ? 'bg-success-soft text-success' : 'bg-primary-soft text-primary'}`}>
                                                 <CreditCard className="h-6 w-6" />
                                             </div>
                                             <div>
                                                 <p className="text-[10px] font-black text-gray-400   tracking-widest mb-1">Advance Payment</p>
-                                                <p className={`text-sm font-bold   ${order.paymentStatus?.advancePaid ? 'text-green-600' : 'text-amber-600'}`}>
+                                                <p className={`text-sm font-bold   ${order.paymentStatus?.advancePaid ? 'text-success' : 'text-primary'}`}>
                                                     {order.paymentStatus?.advancePaid ? 'Verified' : 'Pending Confirmation'}
                                                 </p>
                                             </div>
@@ -257,9 +255,9 @@ export default function TrackOrderPage() {
                                             </div>
                                         )}
 
-                                        <div className="p-4 bg-blue-50/50 rounded-2xl border border-blue-100">
-                                            <p className="text-[10px] font-black text-blue-400   tracking-widest mb-2">Notice</p>
-                                            <p className="text-xs text-blue-700 font-medium leading-relaxed">
+                                        <div className="p-4 bg-primary-light/50 rounded-2xl border border-primary/20">
+                                            <p className="text-[10px] font-black text-primary/70   tracking-widest mb-2">Notice</p>
+                                            <p className="text-xs text-primary font-medium leading-relaxed">
                                                 Our team will review your payment within 24 hours. For urgent queries, call 01620-919681.
                                             </p>
                                         </div>

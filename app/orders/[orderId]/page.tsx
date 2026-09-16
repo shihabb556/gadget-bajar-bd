@@ -101,7 +101,7 @@ function OrderDetailsContent() {
     };
 
     if (loading) return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 text-indigo-600">
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 text-primary">
             <div className="flex flex-col items-center gap-4">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-current"></div>
                 <p className="font-bold tracking-widest text-xs uppercase">Loading order details...</p>
@@ -112,7 +112,7 @@ function OrderDetailsContent() {
     if (!order) return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-4">
             <div className="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 text-center max-w-md w-full">
-                <div className="h-16 w-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 mx-auto mb-6">
+                <div className="h-16 w-16 bg-error-soft rounded-full flex items-center justify-center text-error mx-auto mb-6">
                     <Package className="h-8 w-8" />
                 </div>
                 <h2 className="text-xl font-bold text-gray-800 mb-2">Order Not Found</h2>
@@ -161,8 +161,8 @@ function OrderDetailsContent() {
                             <div>
                                 <p className="text-xs font-black text-gray-400 tracking-widest mb-1 uppercase">Order Status</p>
                                 <div className="flex items-center gap-2">
-                                    <div className={`h-2 w-2 rounded-full animate-pulse ${order.status === 'DELIVERED' ? 'bg-green-500' : 'bg-blue-500'}`}></div>
-                                    <h2 className="text-xl font-black text-gray-700 italic underline decoration-blue-500 decoration-4">
+                                    <div className={`h-2 w-2 rounded-full animate-pulse ${order.status === 'DELIVERED' ? 'bg-success' : 'bg-primary'}`}></div>
+                                    <h2 className="text-xl font-black text-dark italic underline decoration-primary decoration-4">
                                         {order.status}
                                     </h2>
                                 </div>
@@ -176,7 +176,7 @@ function OrderDetailsContent() {
                         <div className="relative pt-4 pb-8">
                             <div className="absolute top-[42px] left-0 w-full h-1 bg-gray-100 hidden md:block"></div>
                             <div
-                                className="absolute top-[42px] left-0 h-1 bg-blue-600 transition-all duration-1000 hidden md:block"
+                                className="absolute top-[42px] left-0 h-1 bg-primary transition-all duration-1000 hidden md:block"
                                 style={{ width: `${((getStatusStep(order.status) - 1) / 2) * 100}%` }}
                             ></div>
 
@@ -190,14 +190,14 @@ function OrderDetailsContent() {
                                         <div key={step} className="flex flex-row md:flex-col items-center gap-4 md:gap-4 flex-1">
                                             <div className={`
                                                 h-12 w-12 rounded-2xl flex items-center justify-center z-10 transition-all duration-500
-                                                ${isActive ? 'bg-blue-600 text-white shadow-lg shadow-blue-200 scale-110' : 'bg-gray-100 text-gray-400'}
+                                                ${isActive ? 'bg-primary text-white shadow-lg shadow-primary/30 scale-110' : 'bg-gray-100 text-muted'}
                                             `}>
                                                 {idx === 0 && <Clock className="h-6 w-6" />}
                                                 {idx === 1 && <Package className="h-6 w-6" />}
                                                 {idx === 2 && <MapPin className="h-6 w-6" />}
                                             </div>
                                             <div className="text-left md:text-center mt-2">
-                                                <p className={`text-xs font-black tracking-widest uppercase ${isActive ? 'text-blue-600' : 'text-gray-400'}`}>
+                                                <p className={`text-xs font-black tracking-widest uppercase ${isActive ? 'text-primary' : 'text-muted'}`}>
                                                     {step}
                                                 </p>
                                                 <p className="text-[10px] text-gray-500 font-medium">
@@ -243,7 +243,7 @@ function OrderDetailsContent() {
                                     </div>
                                     <div className="pt-2 flex justify-between items-center">
                                         <p className="text-sm font-black text-gray-700 tracking-widest uppercase">Total Paid</p>
-                                        <p className="text-2xl font-black text-blue-600">৳{order.totalAmount}</p>
+                                        <p className="text-2xl font-black text-primary">৳{order.totalAmount}</p>
                                     </div>
                                 </div>
                             </div>
@@ -254,7 +254,7 @@ function OrderDetailsContent() {
                             <h3 className="text-lg font-black text-gray-700 italic mb-6">Shipping & Payment</h3>
                             <div className="space-y-6">
                                 <div className="flex items-start gap-4">
-                                    <div className="h-10 w-10 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
+                                    <div className="h-10 w-10 rounded-2xl bg-primary-light flex items-center justify-center text-primary shrink-0">
                                         <MapPin className="h-5 w-5" />
                                     </div>
                                     <div>
@@ -269,12 +269,12 @@ function OrderDetailsContent() {
                                 </div>
 
                                 <div className="flex items-start gap-4">
-                                    <div className={`h-10 w-10 rounded-2xl flex items-center justify-center shrink-0 ${order.paymentStatus?.advancePaid ? 'bg-green-100 text-green-600' : 'bg-amber-100 text-amber-600'}`}>
+                                    <div className={`h-10 w-10 rounded-2xl flex items-center justify-center shrink-0 ${order.paymentStatus?.advancePaid ? 'bg-success-soft text-success' : 'bg-primary-soft text-primary'}`}>
                                         <CreditCard className="h-5 w-5" />
                                     </div>
                                     <div>
                                         <p className="text-[10px] font-black text-gray-400 tracking-widest mb-1 uppercase">Payment Status</p>
-                                        <p className={`text-sm font-bold ${order.paymentStatus?.advancePaid ? 'text-green-600' : 'text-amber-600'}`}>
+                                        <p className={`text-sm font-bold ${order.paymentStatus?.advancePaid ? 'text-success' : 'text-primary'}`}>
                                             {order.paymentStatus?.advancePaid ? 'Advance Paid ✓' : 'Payment Awaiting Confirmation'}
                                         </p>
                                         {order.paymentStatus?.trxId && (
@@ -285,8 +285,8 @@ function OrderDetailsContent() {
                                     </div>
                                 </div>
 
-                                <div className="p-4 bg-blue-50/50 rounded-2xl border border-blue-100 mt-4">
-                                    <p className="text-[10px] text-blue-700 font-bold leading-relaxed">
+                                <div className="p-4 bg-primary-light/50 rounded-2xl border border-primary/20 mt-4">
+                                    <p className="text-[10px] text-primary font-bold leading-relaxed">
                                         Our verify team will review your order details within 2-4 business hours. If you need any help, call our support at <span className="underline">01620-919681</span>.
                                     </p>
                                 </div>
@@ -299,7 +299,7 @@ function OrderDetailsContent() {
                     <Button
                         variant="ghost"
                         onClick={() => router.push('/')}
-                        className="gap-2 font-bold text-gray-500 hover:text-indigo-600 rounded-xl transition-all h-12"
+                        className="gap-2 font-bold text-muted hover:text-primary rounded-xl transition-all h-12"
                     >
                         Continue Shopping <ArrowRight className="h-4 w-4" />
                     </Button>
@@ -316,15 +316,15 @@ function OrderDetailsContent() {
                 <div className="absolute left-[-9999px] top-0 pointer-events-none">
                     <div ref={summaryRef} className="bg-white p-12 rounded-[3rem] w-[800px] text-left relative">
                         {/* Watermark/Background Decoration */}
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-50/20 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-primary-light/20 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
 
                         {/* Receipt Header */}
-                        <div className="flex justify-between items-start border-b-4 border-blue-600 pb-8">
+                        <div className="flex justify-between items-start border-b-4 border-primary pb-8">
                             <div className="space-y-2">
-                                <h1 className="text-3xl font-black text-blue-600 italic tracking-tighter leading-none uppercase">
+                                <h1 className="text-3xl font-black text-primary italic tracking-tighter leading-none uppercase">
                                     HASIB-ECOM
                                 </h1>
-                                <div className="inline-block bg-blue-600 px-3 py-1 rounded-full">
+                                <div className="inline-block bg-primary px-3 py-1 rounded-full">
                                     <p className="text-[10px] font-black text-white tracking-[0.2em] uppercase">Official Order Summary</p>
                                 </div>
                             </div>
@@ -342,13 +342,13 @@ function OrderDetailsContent() {
                                 <p className="text-[10px] font-black text-gray-300 tracking-[0.2em] mb-4 uppercase">BILL TO / SHIP TO</p>
                                 <p className="text-lg font-black text-gray-700">{order.shippingAddress?.guestName || order.guestName || 'Valued Customer'}</p>
                                 <p className="text-sm font-bold mt-2 text-gray-600">{order.shippingAddress?.village}, {order.shippingAddress?.thana}</p>
-                                <p className="text-sm font-black text-blue-600 mt-1">{order.shippingAddress?.district}</p>
+                                <p className="text-sm font-black text-primary mt-1">{order.shippingAddress?.district}</p>
                                 <p className="text-xs font-bold text-gray-400 mt-2">Phone: {order.shippingAddress?.phone}</p>
                             </div>
                             <div className="text-right flex flex-col justify-end">
                                 <p className="text-[10px] font-black text-gray-300 tracking-[0.2em] mb-4 uppercase">PAYMENT DETAILS</p>
                                 <p className="text-sm font-bold text-gray-600">Method: Advance Payment</p>
-                                <p className={`text-sm font-black mt-1 ${order.paymentStatus?.advancePaid ? 'text-green-600' : 'text-amber-600'}`}>
+                                <p className={`text-sm font-black mt-1 ${order.paymentStatus?.advancePaid ? 'text-success' : 'text-primary'}`}>
                                     {order.paymentStatus?.advancePaid ? 'STATUS: PAID' : 'STATUS: PENDING VERIFICATION'}
                                 </p>
                                 {order.paymentStatus?.trxId && <p className="text-xs font-mono font-bold text-gray-400 mt-1">TrxID: {order.paymentStatus.trxId}</p>}
@@ -374,7 +374,7 @@ function OrderDetailsContent() {
                         </div>
 
                         {/* Total Footer */}
-                        <div className="bg-blue-600 p-10 rounded-[2.5rem] text-white shadow-2xl shadow-blue-200 flex justify-between items-center">
+                        <div className="bg-primary p-10 rounded-[2.5rem] text-white shadow-2xl shadow-primary/25 flex justify-between items-center">
                             <div className="space-y-1">
                                 <p className="text-[10px] font-black tracking-[0.3em] opacity-80 uppercase">Total Transaction Amount</p>
                                 <p className="text-2xl font-black italic tracking-tighter">ORDER STATUS: {order.status}</p>
@@ -385,7 +385,7 @@ function OrderDetailsContent() {
                         </div>
 
                         <div className="mt-16 pt-8 border-t border-dashed border-gray-100 flex flex-col items-center">
-                            <CheckCircle className="h-8 w-8 text-blue-100 mb-4" />
+                            <CheckCircle className="h-8 w-8 text-primary-light mb-4" />
                             <p className="text-[11px] text-gray-400 font-black tracking-[0.3em] uppercase mb-2">
                                 Thank you for choosing Hasib-Ecom
                             </p>
@@ -403,7 +403,7 @@ function OrderDetailsContent() {
 export default function OrderDetailsPage() {
     return (
         <Suspense fallback={
-            <div className="min-h-screen flex items-center justify-center bg-gray-50 text-indigo-600">
+            <div className="min-h-screen flex items-center justify-center bg-gray-50 text-primary">
                 <div className="flex flex-col items-center gap-4">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-current"></div>
                     <p className="font-bold tracking-widest text-xs uppercase">Loading Secure Connection...</p>

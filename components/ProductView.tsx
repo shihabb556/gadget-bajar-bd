@@ -25,7 +25,7 @@ export default function ProductView({ product }: { product: any }) {
     };
 
     return (
-        <div className="lg:grid lg:grid-cols-2 lg:gap-x-16 lg:items-start bg-white rounded-[3rem] p-6 md:p-12 shadow-xl shadow-blue-100/20 border border-gray-100">
+        <div className="lg:grid lg:grid-cols-2 lg:gap-x-16 lg:items-start bg-white rounded-[3rem] p-6 md:p-12 shadow-xl shadow-primary/10 border border-line">
             {/* Image gallery */}
             <ProductGallery
                 images={allImages}
@@ -38,7 +38,7 @@ export default function ProductView({ product }: { product: any }) {
                 <div className="space-y-6">
                     {/* Badges & Status */}
                     <div className="flex flex-wrap items-center gap-3">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 text-green-600 text-[10px] font-black tracking-widest border border-green-100">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-soft text-success text-[10px] font-black tracking-widest border border-success/20">
                             <CheckCircle2 className="h-3 w-3" /> In Stock
                         </span>
                         <span className="text-[10px] font-bold text-gray-400 tracking-widest bg-gray-50 px-3 py-1 rounded-full border border-gray-100">
@@ -46,7 +46,7 @@ export default function ProductView({ product }: { product: any }) {
                         </span>
                     </div>
 
-                    <h1 className="text-xl font-black text-gray-700 leading-tight tracking-tighter">
+                    <h1 className="text-xl font-black text-dark leading-tight tracking-tighter">
                         {product.name}
                     </h1>
 
@@ -70,15 +70,15 @@ export default function ProductView({ product }: { product: any }) {
                                 const hasDiscount = dp > 0 && dp < product.price;
                                 return hasDiscount ? (
                                     <>
-                                        <p className="text-xl font-black text-red-600 tracking-tighter">৳{dp.toLocaleString()}</p>
-                                        <p className="text-lg font-bold text-gray-400 line-through">৳{product.price.toLocaleString()}</p>
-                                        <span className="bg-red-500 text-white text-[10px] font-black px-2 py-1 rounded-lg tracking-widest shadow-lg shadow-red-100">
+                                        <p className="text-xl font-black text-error tracking-tighter">৳{dp.toLocaleString()}</p>
+                                        <p className="text-lg font-bold text-muted line-through">৳{product.price.toLocaleString()}</p>
+                                        <span className="bg-error text-white text-[10px] font-black px-2 py-1 rounded-lg tracking-widest shadow-lg shadow-error/20">
                                             SAVE {Math.round(((product.price - dp) / product.price) * 100)}%
                                         </span>
                                     </>
                                 ) : (
                                     <>
-                                        <p className="text-xl font-black text-gray-700 tracking-tighter">৳{product.price.toLocaleString()}</p>
+                                        <p className="text-xl font-black text-dark tracking-tighter">৳{product.price.toLocaleString()}</p>
                                         <p className="text-lg font-bold text-gray-400 line-through">৳{(product.price * 1.05).toLocaleString()}</p>
                                     </>
                                 );
@@ -95,9 +95,9 @@ export default function ProductView({ product }: { product: any }) {
 
                     {/* Delivery Info */}
                     <div className="grid grid-cols-1 gap-4 mt-8 pt-8 border-t border-gray-50">
-                        <div className="flex gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-100 hover:border-blue-100 transition-colors group">
+                        <div className="flex gap-3 p-4 bg-gray-50 rounded-2xl border border-line hover:border-primary/40 transition-colors group">
                             <div className="h-10 w-10 bg-white rounded-xl flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
-                                <Truck className="h-5 w-5 text-blue-600" />
+                                <Truck className="h-5 w-5 text-primary" />
                             </div>
                             <div>
                                 <p className="text-xs font-black text-gray-700 tracking-widest mb-0.5">Delivery Charge</p>

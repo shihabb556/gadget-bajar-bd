@@ -115,7 +115,7 @@ export default async function ShopPage({ searchParams }: {
   const categories = await getCategories();
 
   return (
-    <div className="min-h-screen bg-[#fafafa]">
+    <div className="min-h-screen bg-background">
       <Navbar />
 
       {!params.category && !params.search && <BannerSlider />}
@@ -131,13 +131,13 @@ export default async function ShopPage({ searchParams }: {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <div className="h-1 w-8 bg-blue-600 rounded-full"></div>
-                  <span className="text-[10px] font-black text-blue-600   tracking-widest">Our Selection</span>
+                  <div className="h-1 w-8 bg-primary rounded-full"></div>
+                  <span className="text-[10px] font-black text-primary   tracking-widest">Our Selection</span>
                 </div>
-                <h1 className="text-xl md:text-xl font-black text-gray-700 tracking-tighter   italic">
+                <h1 className="text-xl md:text-xl font-black text-dark tracking-tighter   italic">
                   {params.search ? `Results for "${params.search}"` : params.category ? 'Category Items' : 'Explore Gadgets'}
                 </h1>
-                <p className="text-sm font-bold text-gray-400   tracking-wider">
+                <p className="text-sm font-bold text-muted   tracking-wider">
                   Found {total} high-quality gadgets
                 </p>
               </div>
@@ -161,8 +161,8 @@ export default async function ShopPage({ searchParams }: {
                 <div className="h-20 w-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
                   <Search className="w-8 h-8 text-gray-300" />
                 </div>
-                <h2 className="text-xl font-black text-gray-700   italic tracking-tighter mb-2">No matching products found</h2>
-                <p className="text-gray-400 font-bold   text-xs tracking-widest max-w-xs mx-auto">
+                <h2 className="text-xl font-black text-dark   italic tracking-tighter mb-2">No matching products found</h2>
+                <p className="text-muted font-bold   text-xs tracking-widest max-w-xs mx-auto">
                   Try adjusting your filters or search query to find what you&apos;re looking for.
                 </p>
                 <Link href="/shop" className="inline-block mt-8">

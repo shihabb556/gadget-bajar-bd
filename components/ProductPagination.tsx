@@ -30,10 +30,10 @@ export default function ProductPagination({ currentPage, totalPages, searchParam
         <div className="flex items-center justify-center gap-2 py-12">
             <Link
                 href={currentPage > 1 ? createPageUrl(currentPage - 1) : '#'}
-                className={`flex items-center justify-center h-10 w-10 rounded-xl border border-gray-100 bg-white transition-all shadow-sm ${currentPage === 1 ? 'opacity-30 cursor-not-allowed' : 'hover:border-blue-200 hover:shadow-md'
+                className={`flex items-center justify-center h-10 w-10 rounded-xl border border-line bg-white transition-all shadow-sm ${currentPage === 1 ? 'opacity-30 cursor-not-allowed' : 'hover:border-primary/40 hover:shadow-md'
                     }`}
             >
-                <ChevronLeft className="w-4 h-4 text-gray-600" />
+                <ChevronLeft className="w-4 h-4 text-text" />
             </Link>
 
             <div className="flex items-center gap-1.5">
@@ -43,8 +43,8 @@ export default function ProductPagination({ currentPage, totalPages, searchParam
                             key={index}
                             href={createPageUrl(page)}
                             className={`flex items-center justify-center h-10 w-10 text-xs font-black tracking-tighter rounded-xl transition-all ${currentPage === page
-                                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-100'
-                                    : 'bg-white border border-gray-100 text-gray-500 hover:border-blue-200 hover:text-blue-600 shadow-sm'
+                                    ? 'bg-primary text-white shadow-lg shadow-primary/25'
+                                    : 'bg-white border border-line text-muted hover:border-primary/40 hover:text-primary shadow-sm'
                                 }`}
                         >
                             {page}
@@ -57,10 +57,10 @@ export default function ProductPagination({ currentPage, totalPages, searchParam
 
             <Link
                 href={currentPage < totalPages ? createPageUrl(currentPage + 1) : '#'}
-                className={`flex items-center justify-center h-10 w-10 rounded-xl border border-gray-100 bg-white transition-all shadow-sm ${currentPage === totalPages ? 'opacity-30 cursor-not-allowed' : 'hover:border-blue-200 hover:shadow-md'
+                className={`flex items-center justify-center h-10 w-10 rounded-xl border border-line bg-white transition-all shadow-sm ${currentPage === totalPages ? 'opacity-30 cursor-not-allowed' : 'hover:border-primary/40 hover:shadow-md'
                     }`}
             >
-                <ChevronRight className="w-4 h-4 text-gray-600" />
+                <ChevronRight className="w-4 h-4 text-text" />
             </Link>
         </div>
     );

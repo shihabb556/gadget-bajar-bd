@@ -127,15 +127,15 @@ function ProfileContent() {
 
                 <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     {orderSuccess && (
-                        <div className="mb-6 bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg shadow-sm">
+                        <div className="mb-6 bg-success-soft border-l-4 border-success p-4 rounded-r-lg shadow-sm">
                             <div className="flex">
                                 <div className="flex-shrink-0">
-                                    <svg className="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <svg className="h-5 w-5 text-success" viewBox="0 0 20 20" fill="currentColor">
                                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                                     </svg>
                                 </div>
                                 <div className="ml-3">
-                                    <p className="text-sm text-green-700 font-medium">
+                                    <p className="text-sm text-success font-medium">
                                         Order placed successfully! We will contact you soon for confirmation.
                                     </p>
                                 </div>
@@ -144,8 +144,8 @@ function ProfileContent() {
                     )}
 
                     {/* New Profile Header Section */}
-                    <div className="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-xl shadow-blue-100/20 border border-gray-100 mb-10 overflow-hidden relative group">
-                        <div className="absolute top-0 right-0 -mr-8 -mt-8 h-48 w-48 bg-blue-50/50 rounded-full blur-3xl group-hover:bg-blue-100/50 transition-colors duration-700"></div>
+                    <div className="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-xl shadow-primary/10 border border-line mb-10 overflow-hidden relative group">
+                        <div className="absolute top-0 right-0 -mr-8 -mt-8 h-48 w-48 bg-primary-light/50 rounded-full blur-3xl group-hover:bg-primary-soft/50 transition-colors duration-700"></div>
 
                         <div className="relative flex flex-col md:flex-row items-center gap-8 md:gap-12">
                             {/* Avatar Section */}
@@ -180,7 +180,7 @@ function ProfileContent() {
 
                             {/* Info Section */}
                             <div className="flex-1 text-center md:text-left space-y-2">
-                                <h1 className="text-xl md:text-xl font-black text-gray-700 tracking-tighter   italic">
+                                <h1 className="text-xl md:text-xl font-black text-dark tracking-tighter   italic">
                                     {profile.name} {profile.lastName}
                                 </h1>
                                 <div className="space-y-1">
@@ -191,15 +191,15 @@ function ProfileContent() {
                                     <Button
                                         variant="outline"
                                         onClick={() => setActiveTab('profile')}
-                                        className="h-10 px-6 rounded-full bg-gray-50 border-gray-100 text-xs font-black   tracking-widest hover:bg-white hover:border-blue-600 hover:text-blue-600 transition-all shadow-sm"
+                                        className="h-10 px-6 rounded-full bg-gray-50 border-line text-xs font-black   tracking-widest hover:bg-white hover:border-primary hover:text-primary transition-all shadow-sm"
                                     >
                                         Edit Profile
                                     </Button>
                                     <button
-                                        className="text-xs font-black   tracking-widest text-gray-700 hover:text-blue-600 transition-colors flex items-center gap-1.5"
+                                        className="text-xs font-black   tracking-widest text-dark hover:text-primary transition-colors flex items-center gap-1.5"
                                     >
                                         My Voucher
-                                        <div className="h-1.5 w-1.5 bg-blue-600 rounded-full"></div>
+                                        <div className="h-1.5 w-1.5 bg-primary rounded-full"></div>
                                     </button>
                                 </div>
                             </div>
@@ -236,7 +236,7 @@ function ProfileContent() {
                                     <input
                                         type="text"
                                         placeholder="Search by Order ID or Status..."
-                                        className="w-full pl-10 pr-4 py-2 text-sm border-gray-200 rounded-xl focus:border-indigo-600 focus:ring-0 transition-all font-medium bg-gray-50/50"
+                                        className="w-full pl-10 pr-4 py-2 text-sm border-line rounded-xl focus:border-primary focus:ring-0 transition-all font-medium bg-gray-50/50"
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
                                     />
@@ -250,13 +250,13 @@ function ProfileContent() {
 
                             {loading ? (
                                 <div className="text-center py-20 bg-white rounded-2xl shadow-sm border border-gray-100">
-                                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+                                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
                                     <p className="mt-4 text-gray-500 font-medium">Loading your orders...</p>
                                 </div>
                             ) : filteredOrders.length === 0 ? (
                                 <div className="text-center py-20 bg-white rounded-2xl shadow-sm border border-gray-100">
-                                    <div className="bg-indigo-50 h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                                        <svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <div className="bg-primary-light h-16 w-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <svg className="h-8 w-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                                         </svg>
                                     </div>
@@ -282,13 +282,13 @@ function ProfileContent() {
                                                 <div className="flex items-center gap-3">
                                                     <Link
                                                         href={`/orders/${order._id}`}
-                                                        className="text-lg font-bold text-gray-700 hover:text-blue-600 transition-colors underline decoration-blue-200 decoration-2 underline-offset-4"
+                                                        className="text-lg font-bold text-dark hover:text-primary transition-colors underline decoration-primary/40 decoration-2 underline-offset-4"
                                                     >
                                                         Order #{order._id.slice(-6)}
                                                     </Link>
-                                                    <span className={`px-3 py-1 text-xs font-bold rounded-full tracking-wide ${order.status === 'DELIVERED' ? 'bg-green-100 text-green-700' :
-                                                        order.status === 'CANCELLED' ? 'bg-red-100 text-red-700' :
-                                                            'bg-yellow-100 text-yellow-700'
+                                                    <span className={`px-3 py-1 text-xs font-bold rounded-full tracking-wide ${order.status === 'DELIVERED' ? 'bg-success-soft text-success' :
+                                                        order.status === 'CANCELLED' ? 'bg-error-soft text-error' :
+                                                            'bg-primary-soft text-primary'
                                                         }`}>
                                                         {order.status}
                                                     </span>
@@ -299,14 +299,14 @@ function ProfileContent() {
                                             </div>
                                             <div className="flex items-center gap-4">
                                                 <div className="text-right mr-4">
-                                                    <p className="text-xl font-black text-indigo-600">৳{order.totalAmount}</p>
+                                                    <p className="text-xl font-black text-primary">৳{order.totalAmount}</p>
                                                     <p className="text-[10px] text-gray-500 font-bold   tracking-tighter mt-1">Total (Inc. ৳{order.deliveryCharge || 0} Delivery)</p>
                                                 </div>
                                                 <Button
                                                     variant="ghost"
                                                     size="sm"
                                                     onClick={() => setSelectedOrder(order)}
-                                                    className="h-10 w-10 p-0 text-gray-400 hover:text-indigo-600 rounded-xl bg-white shadow-sm border border-gray-100 transition-all hover:scale-110 active:scale-95"
+                                                    className="h-10 w-10 p-0 text-muted hover:text-primary rounded-xl bg-white shadow-sm border border-line transition-all hover:scale-110 active:scale-95"
                                                     title="Download Summary"
                                                 >
                                                     <Download className="h-5 w-5" />
@@ -324,7 +324,7 @@ function ProfileContent() {
                                                                     {item.image ? <img src={item.image} alt={item.name} className="h-full w-full object-cover" /> : <div className="h-6 w-6 text-gray-300">📦</div>}
                                                                 </div>
                                                                 <div>
-                                                                    <p className="text-sm font-bold text-gray-700 group-hover:text-indigo-600 transition-colors  ">{item.name}</p>
+                                                                    <p className="text-sm font-bold text-dark group-hover:text-primary transition-colors  ">{item.name}</p>
                                                                     <p className="text-xs text-gray-500">Quantity: {item.quantity}</p>
                                                                 </div>
                                                             </div>
@@ -338,7 +338,7 @@ function ProfileContent() {
                                                 <div className="space-y-4">
                                                     <div>
                                                         <p className="text-xs text-gray-400 font-bold  ">Advance Status</p>
-                                                        <p className={`text-sm font-bold mt-1 ${order.paymentStatus.advancePaid ? 'text-green-600' : 'text-amber-600 animate-pulse'}`}>
+                                                        <p className={`text-sm font-bold mt-1 ${order.paymentStatus.advancePaid ? 'text-success' : 'text-primary animate-pulse'}`}>
                                                             {order.paymentStatus.advancePaid ? '✅ VERIFIED' : '⏳ PENDING'}
                                                         </p>
                                                     </div>
@@ -371,10 +371,10 @@ function ProfileContent() {
                                                     required
                                                     value={profile.name}
                                                     onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                                                    className={`block w-full rounded-xl border ${fieldErrors.name ? 'border-red-500' : 'border-gray-200'} bg-gray-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:ring-0 transition-all font-medium`}
+                                                    className={`block w-full rounded-xl border ${fieldErrors.name ? 'border-error' : 'border-line'} bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:bg-white focus:ring-0 transition-all font-medium`}
                                                 />
                                                 {fieldErrors.name && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.name}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.name}</p>
                                                 )}
                                             </div>
                                             <div>
@@ -383,10 +383,10 @@ function ProfileContent() {
                                                     type="text"
                                                     value={profile.lastName}
                                                     onChange={(e) => setProfile({ ...profile, lastName: e.target.value })}
-                                                    className={`block w-full rounded-xl border ${fieldErrors.lastName ? 'border-red-500' : 'border-gray-200'} bg-gray-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:ring-0 transition-all font-medium`}
+                                                    className={`block w-full rounded-xl border ${fieldErrors.lastName ? 'border-error' : 'border-line'} bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:bg-white focus:ring-0 transition-all font-medium`}
                                                 />
                                                 {fieldErrors.lastName && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.lastName}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.lastName}</p>
                                                 )}
                                             </div>
                                             <div className="sm:col-span-2">
@@ -412,10 +412,10 @@ function ProfileContent() {
                                                     placeholder="017XXXXXXXX"
                                                     value={profile.primaryPhone}
                                                     onChange={(e) => setProfile({ ...profile, primaryPhone: e.target.value })}
-                                                    className={`block w-full rounded-xl border ${fieldErrors.primaryPhone ? 'border-red-500' : 'border-gray-200'} bg-gray-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:ring-0 transition-all font-medium`}
+                                                    className={`block w-full rounded-xl border ${fieldErrors.primaryPhone ? 'border-error' : 'border-line'} bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:bg-white focus:ring-0 transition-all font-medium`}
                                                 />
                                                 {fieldErrors.primaryPhone && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.primaryPhone}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.primaryPhone}</p>
                                                 )}
                                             </div>
                                             <div>
@@ -425,10 +425,10 @@ function ProfileContent() {
                                                     placeholder="018XXXXXXXX"
                                                     value={profile.secondaryPhone}
                                                     onChange={(e) => setProfile({ ...profile, secondaryPhone: e.target.value })}
-                                                    className={`block w-full rounded-xl border ${fieldErrors.secondaryPhone ? 'border-red-500' : 'border-gray-200'} bg-gray-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:ring-0 transition-all font-medium`}
+                                                    className={`block w-full rounded-xl border ${fieldErrors.secondaryPhone ? 'border-error' : 'border-line'} bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:bg-white focus:ring-0 transition-all font-medium`}
                                                 />
                                                 {fieldErrors.secondaryPhone && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.secondaryPhone}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.secondaryPhone}</p>
                                                 )}
                                             </div>
                                             <div className="sm:col-span-2">
@@ -438,10 +438,10 @@ function ProfileContent() {
                                                     placeholder="House 12, Road 5, Block B"
                                                     value={profile.village}
                                                     onChange={(e) => setProfile({ ...profile, village: e.target.value })}
-                                                    className={`block w-full rounded-xl border ${fieldErrors.village ? 'border-red-500' : 'border-gray-200'} bg-gray-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:ring-0 transition-all font-medium`}
+                                                    className={`block w-full rounded-xl border ${fieldErrors.village ? 'border-error' : 'border-line'} bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:bg-white focus:ring-0 transition-all font-medium`}
                                                 />
                                                 {fieldErrors.village && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.village}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.village}</p>
                                                 )}
                                             </div>
                                             <div>
@@ -450,10 +450,10 @@ function ProfileContent() {
                                                     type="text"
                                                     value={profile.thana}
                                                     onChange={(e) => setProfile({ ...profile, thana: e.target.value })}
-                                                    className={`block w-full rounded-xl border ${fieldErrors.thana ? 'border-red-500' : 'border-gray-200'} bg-gray-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:ring-0 transition-all font-medium`}
+                                                    className={`block w-full rounded-xl border ${fieldErrors.thana ? 'border-error' : 'border-line'} bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:bg-white focus:ring-0 transition-all font-medium`}
                                                 />
                                                 {fieldErrors.thana && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.thana}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.thana}</p>
                                                 )}
                                             </div>
                                             <div>
@@ -462,10 +462,10 @@ function ProfileContent() {
                                                     type="text"
                                                     value={profile.district}
                                                     onChange={(e) => setProfile({ ...profile, district: e.target.value })}
-                                                    className={`block w-full rounded-xl border ${fieldErrors.district ? 'border-red-500' : 'border-gray-200'} bg-gray-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:ring-0 transition-all font-medium`}
+                                                    className={`block w-full rounded-xl border ${fieldErrors.district ? 'border-error' : 'border-line'} bg-gray-50 px-4 py-3 text-sm focus:border-primary focus:bg-white focus:ring-0 transition-all font-medium`}
                                                 />
                                                 {fieldErrors.district && (
-                                                    <p className="mt-1 text-xs text-red-500">{fieldErrors.district}</p>
+                                                    <p className="mt-1 text-xs text-error">{fieldErrors.district}</p>
                                                 )}
                                             </div>
                                         </div>
@@ -475,7 +475,7 @@ function ProfileContent() {
                                         <Button
                                             type="submit"
                                             disabled={saving}
-                                            className="gap-2 px-8 py-3 rounded-xl shadow-lg shadow-indigo-100"
+                                            className="gap-2 px-8 py-3 rounded-xl shadow-lg shadow-primary/25"
                                         >
                                             {saving ? (
                                                 <>

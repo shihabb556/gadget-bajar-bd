@@ -165,7 +165,7 @@ function AdminOrdersContent() {
                         <input
                             type="text"
                             placeholder="Order ID..."
-                            className="flex-1 sm:w-[10rem] text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 block px-4 py-2"
+                            className="flex-1 sm:w-[10rem] text-sm border-line rounded-lg focus:ring-primary focus:border-primary block px-4 py-2"
                             value={searchId}
                             onChange={(e) => setSearchId(e.target.value)}
                         />
@@ -176,7 +176,7 @@ function AdminOrdersContent() {
                         <select
                             value={statusFilter}
                             onChange={(e) => handleStatusFilterChange(e.target.value)}
-                            className="flex-1 sm:w-[10rem] text-sm text-gray-700! bg-gray-50 border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 block px-4 py-2"
+                            className="flex-1 sm:w-[10rem] text-sm text-text! bg-gray-50 border-line rounded-lg focus:ring-primary focus:border-primary block px-4 py-2"
                         >
                             <option className="text-gray-700" value="ALL">All Status</option>
                             <option className="text-gray-700" value="PENDING">Pending</option>
@@ -188,7 +188,7 @@ function AdminOrdersContent() {
                             variant="outline"
                             size="sm"
                             onClick={() => setIsExportModalOpen(true)}
-                            className="flex-1 sm:flex-none text-blue-600 border-blue-100 hover:bg-blue-50"
+                            className="flex-1 sm:flex-none text-primary border-primary/20 hover:bg-primary-light"
                         >
                             <FileText className="w-4 h-4 mr-2" />
                             <span className="hidden xs:inline">Export CSV</span>
@@ -199,7 +199,7 @@ function AdminOrdersContent() {
                             variant="outline"
                             size="sm"
                             onClick={() => setIsDeleteModalOpen(true)}
-                            className="flex-1 sm:flex-none text-red-600 border-red-100 hover:bg-red-50"
+                            className="flex-1 sm:flex-none text-error border-error/20 hover:bg-error-soft"
                         >
                             <Trash2 className="w-4 h-4 mr-2" />
                             <span className="hidden xs:inline">Delete History</span>
@@ -257,8 +257,8 @@ function AdminOrdersContent() {
                                                 size="sm"
                                                 onClick={() => toggleAdvancePayment(order._id, order.paymentStatus.advancePaid)}
                                                 className={`h-7 px-3 text-[10px]   tracking-wider font-black rounded-full transition-all ${order.paymentStatus.advancePaid
-                                                    ? 'bg-green-500 text-white border-green-500 hover:bg-green-600'
-                                                    : 'bg-white text-red-600 border-red-100 hover:bg-red-50'
+                                                    ? 'bg-success text-white border-success hover:bg-success/90'
+                                                    : 'bg-white text-error border-error/20 hover:bg-error-soft'
                                                     }`}
                                             >
                                                 {order.paymentStatus.advancePaid ? 'Paid' : 'Unpaid'}
@@ -273,7 +273,7 @@ function AdminOrdersContent() {
                                             <select
                                                 value={order.status}
                                                 onChange={(e) => updateStatus(order._id, e.target.value)}
-                                                className="text-sm text-gray-700! border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                                                className="text-sm text-text! border-line rounded-md shadow-sm focus:border-primary/40 focus:ring focus:ring-primary/20 focus:ring-opacity-50"
                                             >
                                                 <option value="PENDING">Pending</option>
                                                 <option value="PROCESSING">Processing</option>
@@ -292,7 +292,7 @@ function AdminOrdersContent() {
                                                 variant="ghost"
                                                 size="sm"
                                                 onClick={() => setSelectedOrder(order)}
-                                                className="h-8 w-8 p-0 text-gray-500 hover:text-indigo-600"
+                                                className="h-8 w-8 p-0 text-muted hover:text-primary"
                                                 title="Download Summary"
                                             >
                                                 <Download className="h-4 w-4" />
@@ -318,12 +318,12 @@ function AdminOrdersContent() {
                 {viewOrder && (
                     <div className="space-y-5">
                         {/* Customer */}
-                        <div className="flex items-start gap-3 p-4 bg-indigo-50 rounded-xl border border-indigo-100">
-                            <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                                <User className="w-4 h-4 text-indigo-600" />
+                        <div className="flex items-start gap-3 p-4 bg-primary-light rounded-xl border border-primary/20">
+                            <div className="w-8 h-8 rounded-full bg-primary-soft flex items-center justify-center flex-shrink-0">
+                                <User className="w-4 h-4 text-primary" />
                             </div>
                             <div>
-                                <p className="text-[10px] font-black text-indigo-400   tracking-widest mb-1">Customer</p>
+                                <p className="text-[10px] font-black text-primary/70   tracking-widest mb-1">Customer</p>
                                 <p className="text-sm font-bold text-gray-700">{viewOrder.user?.name || viewOrder.guestName || 'Unknown'}</p>
                                 {viewOrder.user?.email && <p className="text-xs text-gray-500">{viewOrder.user.email}</p>}
                             </div>
@@ -358,20 +358,20 @@ function AdminOrdersContent() {
                         </div>
 
                         {/* Payment */}
-                        <div className="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
-                            <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
-                                <CreditCard className="w-4 h-4 text-emerald-600" />
+                        <div className="flex items-start gap-3 p-4 bg-success-soft rounded-xl border border-success/20">
+                            <div className="w-8 h-8 rounded-full bg-success-soft flex items-center justify-center flex-shrink-0">
+                                <CreditCard className="w-4 h-4 text-success" />
                             </div>
                             <div className="flex-1">
-                                <p className="text-[10px] font-black text-emerald-500   tracking-widest mb-1">Payment</p>
+                                <p className="text-[10px] font-black text-success/80   tracking-widest mb-1">Payment</p>
                                 <div className="flex items-center justify-between">
                                     <div>
                                         <p className="text-xs text-gray-500">TrxID: <span className="font-mono font-bold text-gray-800">{viewOrder.paymentStatus?.trxId || 'N/A'}</span></p>
-                                        <p className="text-xs text-gray-500 mt-0.5">Advance: <span className={`font-semibold ${viewOrder.paymentStatus?.advancePaid ? 'text-emerald-600' : 'text-red-500'}`}>{viewOrder.paymentStatus?.advancePaid ? 'Paid ✓' : 'Unpaid'}</span></p>
+                                        <p className="text-xs text-gray-500 mt-0.5">Advance: <span className={`font-semibold ${viewOrder.paymentStatus?.advancePaid ? 'text-success' : 'text-error'}`}>{viewOrder.paymentStatus?.advancePaid ? 'Paid ✓' : 'Unpaid'}</span></p>
                                     </div>
                                     <div className="text-right">
                                         <p className="text-[10px] font-black text-gray-400  ">Total</p>
-                                        <p className="text-xl font-black text-indigo-600">৳{viewOrder.totalAmount}</p>
+                                        <p className="text-xl font-black text-primary">৳{viewOrder.totalAmount}</p>
                                         {viewOrder.deliveryCharge > 0 && <p className="text-xs text-gray-400">Inc. ৳{viewOrder.deliveryCharge} delivery</p>}
                                     </div>
                                 </div>
@@ -426,13 +426,13 @@ function AdminOrdersContent() {
                 ]}
             >
                 <div className="space-y-6">
-                    <div className="flex items-start gap-4 p-4 bg-red-50 rounded-xl border border-red-100">
-                        <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-                            <AlertTriangle className="w-6 h-6 text-red-600" />
+                    <div className="flex items-start gap-4 p-4 bg-error-soft rounded-xl border border-error/20">
+                        <div className="w-10 h-10 rounded-full bg-error-soft flex items-center justify-center flex-shrink-0">
+                            <AlertTriangle className="w-6 h-6 text-error" />
                         </div>
                         <div>
-                            <p className="text-sm font-bold text-red-800">Dangerous Action</p>
-                            <p className="text-xs text-red-600 mt-1">
+                            <p className="text-sm font-bold text-error">Dangerous Action</p>
+                            <p className="text-xs text-error/90 mt-1">
                                 This will permanently delete orders that match your criteria. This action cannot be reversed.
                             </p>
                         </div>
@@ -454,8 +454,8 @@ function AdminOrdersContent() {
                                             setDeleteConfig({ ...deleteConfig, statuses: newStatuses });
                                         }}
                                         className={`px-4 py-2 rounded-lg text-xs font-bold transition-all border ${deleteConfig.statuses.includes(status)
-                                            ? 'bg-red-600 text-white border-red-600'
-                                            : 'bg-white text-gray-600 border-gray-200 hover:border-red-200'
+                                            ? 'bg-error text-white border-error'
+                                            : 'bg-white text-text border-line hover:border-error/40'
                                             }`}
                                     >
                                         {status}
@@ -472,21 +472,21 @@ function AdminOrdersContent() {
                                 <button
                                     onClick={() => setDeleteConfig({ ...deleteConfig, timeframe: 'month' })}
                                     className={`p-4 rounded-xl border text-left transition-all ${deleteConfig.timeframe === 'month'
-                                        ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20'
-                                        : 'bg-gray-50 border-gray-100 hover:border-indigo-100'
+                                        ? 'bg-primary-light border-primary/30 ring-2 ring-primary/20'
+                                        : 'bg-gray-50 border-line hover:border-primary/30'
                                         }`}
                                 >
-                                    <p className={`text-sm font-bold ${deleteConfig.timeframe === 'month' ? 'text-indigo-700' : 'text-gray-700'}`}>Last Month</p>
+                                    <p className={`text-sm font-bold ${deleteConfig.timeframe === 'month' ? 'text-primary' : 'text-text'}`}>Last Month</p>
                                     <p className="text-[10px] text-gray-500 mt-1">Orders older than 30 days only</p>
                                 </button>
                                 <button
                                     onClick={() => setDeleteConfig({ ...deleteConfig, timeframe: 'all' })}
                                     className={`p-4 rounded-xl border text-left transition-all ${deleteConfig.timeframe === 'all'
-                                        ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-500/20'
-                                        : 'bg-gray-50 border-gray-100 hover:border-indigo-100'
+                                        ? 'bg-primary-light border-primary/30 ring-2 ring-primary/20'
+                                        : 'bg-gray-50 border-line hover:border-primary/30'
                                         }`}
                                 >
-                                    <p className={`text-sm font-bold ${deleteConfig.timeframe === 'all' ? 'text-indigo-700' : 'text-gray-700'}`}>All Times</p>
+                                    <p className={`text-sm font-bold ${deleteConfig.timeframe === 'all' ? 'text-primary' : 'text-text'}`}>All Times</p>
                                     <p className="text-[10px] text-gray-500 mt-1">All orders regardless of date</p>
                                 </button>
                             </div>
@@ -508,11 +508,11 @@ function AdminOrdersContent() {
                 ]}
             >
                 <div className="space-y-6">
-                    <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 flex items-start gap-3">
-                        <FileText className="w-5 h-5 text-blue-600 mt-0.5" />
+                    <div className="bg-primary-light p-4 rounded-xl border border-primary/20 flex items-start gap-3">
+                        <FileText className="w-5 h-5 text-primary mt-0.5" />
                         <div>
-                            <p className="text-sm font-bold text-blue-800">Export Order Details</p>
-                            <p className="text-xs text-blue-600 mt-1">
+                            <p className="text-sm font-bold text-dark">Export Order Details</p>
+                            <p className="text-xs text-primary mt-1">
                                 Download order history including customer details, addresses, and payment information in CSV format.
                             </p>
                         </div>
@@ -529,7 +529,7 @@ function AdminOrdersContent() {
                             <label className="text-[10px] font-black text-gray-400 tracking-widest block mb-2 uppercase">From Date</label>
                             <input
                                 type="date"
-                                className="w-full text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 block px-4 py-2 bg-gray-50 border shadow-sm"
+                                className="w-full text-sm border-line rounded-lg focus:ring-primary focus:border-primary block px-4 py-2 bg-gray-50 border shadow-sm"
                                 value={exportDateRange.from}
                                 onChange={(e) => setExportDateRange({ ...exportDateRange, from: e.target.value })}
                             />
@@ -538,7 +538,7 @@ function AdminOrdersContent() {
                             <label className="text-[10px] font-black text-gray-400 tracking-widest block mb-2 uppercase">To Date</label>
                             <input
                                 type="date"
-                                className="w-full text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 block px-4 py-2 bg-gray-50 border shadow-sm"
+                                className="w-full text-sm border-line rounded-lg focus:ring-primary focus:border-primary block px-4 py-2 bg-gray-50 border shadow-sm"
                                 value={exportDateRange.to}
                                 onChange={(e) => setExportDateRange({ ...exportDateRange, to: e.target.value })}
                             />

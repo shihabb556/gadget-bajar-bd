@@ -76,8 +76,8 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
                     variant={isSelected ? 'default' : 'outline'}
                     onClick={() => handleCategoryToggle(cat.slug)}
                     className={`w-full flex items-center justify-between px-4 py-2 rounded-xl text-sm transition-all ${isSelected
-                        ? 'bg-blue-600 text-white font-bold shadow-lg shadow-blue-100'
-                        : 'border-transparent hover:border-gray-200 text-gray-500 hover:bg-gray-50 font-medium hover:text-blue-600'
+                        ? 'bg-primary text-white font-bold shadow-lg shadow-primary/25'
+                        : 'border-transparent hover:border-line text-muted hover:bg-gray-50 font-medium hover:text-primary'
                         }`}
                     style={{ paddingLeft: `${1 + depth * 1}rem` }}
                 >
@@ -108,8 +108,8 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
         <aside className="w-full lg:w-72 space-y-8 bg-white p-8 rounded-[2.5rem] border border-gray-100 shadow-sm sticky top-28 h-fit">
             <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                    <Filter className="h-4 w-4 text-blue-600" />
-                    <h2 className="text-lg font-black text-gray-700 italic tracking-tighter">Filters</h2>
+                    <Filter className="h-4 w-4 text-primary" />
+                    <h2 className="text-lg font-black text-dark italic tracking-tighter">Filters</h2>
                 </div>
                 {(selectedCategory || searchParams.get('minPrice') || searchParams.get('maxPrice') || searchParams.get('availability') || searchParams.get('search')) && (
                     <button
@@ -119,7 +119,7 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
                             router.push('/shop');
                             onFilterApplied?.();
                         }}
-                        className="text-[10px] font-black text-red-500 uppercase tracking-widest hover:text-red-600 transition-colors"
+                        className="text-[10px] font-black text-error uppercase tracking-widest hover:text-error/80 transition-colors"
                     >
                         Reset All
                     </button>
@@ -137,8 +137,8 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
                             updateFilters({ category: null });
                         }}
                         className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm transition-all ${!selectedCategory
-                            ? 'bg-blue-600 text-white font-bold shadow-lg shadow-blue-100'
-                            : 'border-transparent hover:border-gray-200 text-gray-500 hover:bg-gray-50 font-medium'
+                            ? 'bg-primary text-white font-bold shadow-lg shadow-primary/25'
+                            : 'border-transparent hover:border-line text-muted hover:bg-gray-50 font-medium'
                             }`}
                     >
                         <span>All Products</span>
@@ -189,7 +189,7 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
                         <label key={status} className="flex items-center gap-3 px-4 py-2 hover:bg-gray-50 rounded-xl cursor-pointer group transition-colors">
                             <input
                                 type="checkbox"
-                                className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                                className="h-4 w-4 rounded border-line text-primary focus:ring-primary"
                                 checked={searchParams.get('availability')?.includes(status) || false}
                                 onChange={(e) => {
                                     const current = searchParams.get('availability')?.split(',') || [];
@@ -207,11 +207,11 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
             </div>
 
             {/* Promo Card */}
-            <div className="mt-8 p-6 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl text-white relative overflow-hidden group shadow-2xl shadow-blue-200">
+            <div className="mt-8 p-6 bg-dark rounded-3xl text-white relative overflow-hidden group shadow-2xl shadow-dark/30">
                 <div className="absolute top-0 right-0 -mt-4 -mr-4 h-20 w-20 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
                 <h4 className="text-lg font-black   italic tracking-tighter mb-2 relative z-10">Flash Sale</h4>
-                <p className="text-xs font-bold text-blue-100 mb-4 relative z-10 leading-relaxed   tracking-wider">Get 10% off on all accessories this week!</p>
-                <div className="h-24 w-24 bg-blue-500/20 absolute -bottom-6 -right-6 rounded-full blur-xl"></div>
+                <p className="text-xs font-bold text-primary-light mb-4 relative z-10 leading-relaxed   tracking-wider">Get 10% off on all accessories this week!</p>
+                <div className="h-24 w-24 bg-primary/30 absolute -bottom-6 -right-6 rounded-full blur-xl"></div>
                 <ShoppingBag className="absolute bottom-4 right-4 h-12 w-12 text-white/10" />
             </div>
         </aside>

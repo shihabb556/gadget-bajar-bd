@@ -115,14 +115,14 @@ export default function ProductsPage() {
                                             <div className="text-sm text-gray-700">{product.stock}</div>
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
-                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${product.isActive ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${product.isActive ? 'bg-success-soft text-success' : 'bg-error-soft text-error'
                                                 }`}>
                                                 {product.isActive ? 'Active' : 'Inactive'}
                                             </span>
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium flex items-center justify-end gap-2">
                                             <Link href={`/admin/products/${product._id}`}>
-                                                <Button variant="ghost" size="icon" className="text-indigo-600 hover:text-indigo-900 hover:bg-indigo-50">
+                                                <Button variant="ghost" size="icon" className="text-primary hover:text-primary-dark hover:bg-primary-light">
                                                     <Edit className="w-4 h-4" />
                                                 </Button>
                                             </Link>
@@ -130,7 +130,7 @@ export default function ProductsPage() {
                                                 variant="ghost"
                                                 size="icon"
                                                 onClick={() => setDeleteModal({ open: true, id: product._id })}
-                                                className="text-red-600 hover:text-red-900 hover:bg-red-50"
+                                                className="text-error hover:text-error hover:bg-error-soft"
                                             >
                                                 <Trash2 className="w-4 h-4" />
                                             </Button>

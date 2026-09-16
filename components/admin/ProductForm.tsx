@@ -169,7 +169,7 @@ export default function ProductForm({ initialData }: ProductFormProps) {
                             className="mt-1 text-gray-700"
                             maxLength={MAX_NAME_LENGTH}
                         />
-                        <p className={`text-xs mt-1 ${formData.name.length > MAX_NAME_LENGTH * 0.9 ? 'text-red-500 font-medium' : 'text-gray-500'}`}>
+                        <p className={`text-xs mt-1 ${formData.name.length > MAX_NAME_LENGTH * 0.9 ? 'text-error font-medium' : 'text-muted'}`}>
                             {formData.name.length}/{MAX_NAME_LENGTH} characters
                         </p>
                     </div>
@@ -189,7 +189,7 @@ export default function ProductForm({ initialData }: ProductFormProps) {
                             required
                             value={formData.category}
                             onChange={(e) => setFormData({ ...formData, category: e.target.value, subCategory: '' })}
-                            className="mt-1 text-gray-700 block w-full rounded-md border border-gray-300 bg-white py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                            className="mt-1 text-gray-700 block w-full rounded-md border border-gray-300 bg-white py-2 px-3 shadow-sm focus:border-primary focus:outline-none focus:ring-primary sm:text-sm"
                         >
                             <option value="">Select Category</option>
                             {topLevelCategories.map(cat => (
@@ -203,7 +203,7 @@ export default function ProductForm({ initialData }: ProductFormProps) {
                         <select
                             value={formData.subCategory}
                             onChange={(e) => setFormData({ ...formData, subCategory: e.target.value })}
-                            className="mt-1 text-gray-700 block w-full rounded-md border border-gray-300 bg-white py-2 px-3 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+                            className="mt-1 text-gray-700 block w-full rounded-md border border-gray-300 bg-white py-2 px-3 shadow-sm focus:border-primary focus:outline-none focus:ring-primary sm:text-sm"
                             disabled={!formData.category || availableSubCategories.length === 0}
                         >
                             <option value="">Select Sub Category</option>
@@ -264,7 +264,7 @@ export default function ProductForm({ initialData }: ProductFormProps) {
                                                 className="bg-white"
                                                 maxLength={MAX_COLOR_NAME_LENGTH}
                                             />
-                                            <p className={`text-xs mt-1 ${color.name.length > MAX_COLOR_NAME_LENGTH * 0.9 ? 'text-red-500 font-medium' : 'text-gray-500'}`}>
+                                            <p className={`text-xs mt-1 ${color.name.length > MAX_COLOR_NAME_LENGTH * 0.9 ? 'text-error font-medium' : 'text-muted'}`}>
                                                 {color.name.length}/{MAX_COLOR_NAME_LENGTH} characters
                                             </p>
                                         </div>
@@ -275,7 +275,7 @@ export default function ProductForm({ initialData }: ProductFormProps) {
                                                 const newColors = formData.colors.filter((_: any, i: number) => i !== index);
                                                 setFormData({ ...formData, colors: newColors });
                                             }}
-                                            className="text-red-500 hover:text-red-600 hover:bg-red-50"
+                                            className="text-error hover:text-error/90 hover:bg-error-soft"
                                         >
                                             Remove
                                         </Button>
@@ -300,7 +300,7 @@ export default function ProductForm({ initialData }: ProductFormProps) {
                                     ...formData,
                                     colors: [...formData.colors, { name: '', image: '' }]
                                 })}
-                                className="w-full border-dashed border-2 hover:border-indigo-600 hover:text-indigo-600 transition-all py-6"
+                                className="w-full border-dashed border-2 hover:border-primary hover:text-primary transition-all py-6"
                             >
                                 + Add Color Variation
                             </Button>
@@ -316,7 +316,7 @@ export default function ProductForm({ initialData }: ProductFormProps) {
                         onChange={(val) => setFormData({ ...formData, description: val })}
                         placeholder="Enter product description..."
                     />
-                    <p className={`text-xs mt-1 ${formData.description.length > MAX_DESCRIPTION_LENGTH * 0.9 ? 'text-red-500 font-medium' : 'text-gray-500'}`}>
+                    <p className={`text-xs mt-1 ${formData.description.length > MAX_DESCRIPTION_LENGTH * 0.9 ? 'text-error font-medium' : 'text-muted'}`}>
                         {formData.description.length}/{MAX_DESCRIPTION_LENGTH} characters
                     </p>
                 </div>
@@ -333,7 +333,7 @@ export default function ProductForm({ initialData }: ProductFormProps) {
                     <input
                         id="isActive"
                         type="checkbox"
-                        className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        className="h-4 w-4 rounded border-line text-primary focus:ring-primary"
                         checked={formData.isActive}
                         onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
                     />

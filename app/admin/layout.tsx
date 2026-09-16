@@ -62,7 +62,7 @@ export default function AdminLayout({
     const SidebarContent = () => (
         <>
             <div className="h-16 flex items-center justify-center border-b">
-                <h1 className="text-xl font-bold text-indigo-600">Admin Panel</h1>
+                <h1 className="text-xl font-bold text-primary">Admin Panel</h1>
             </div>
             <nav className="p-4 space-y-2">
                 {sidebarItems.map((item) => {
@@ -75,8 +75,8 @@ export default function AdminLayout({
                             className={cn(
                                 "flex items-center space-x-3 px-4 py-2.5 rounded-lg transition-colors",
                                 isActive
-                                    ? "bg-indigo-50 text-indigo-600"
-                                    : "text-gray-600 hover:bg-gray-50 hover:text-gray-700"
+                                    ? "bg-primary-light text-primary"
+                                    : "text-text hover:bg-gray-50 hover:text-dark"
                             )}
                         >
                             <Icon className="w-5 h-5" />
@@ -88,7 +88,7 @@ export default function AdminLayout({
                 <Button
                     variant="ghost"
                     onClick={() => signOut({ callbackUrl: '/' })}
-                    className="flex w-full items-center justify-start space-x-3 px-4 py-2.5 rounded-lg text-red-600 hover:bg-red-50 transition-colors mt-8 font-medium"
+                    className="flex w-full items-center justify-start space-x-3 px-4 py-2.5 rounded-lg text-error hover:bg-error-soft transition-colors mt-8 font-medium"
                 >
                     <LogOut className="w-5 h-5" />
                     <span>Logout</span>
@@ -134,13 +134,13 @@ export default function AdminLayout({
                         >
                             <Menu className="w-6 h-6" />
                         </Button>
-                        <span className="ml-2 font-bold text-indigo-600">Admin</span>
+                        <span className="ml-2 font-bold text-primary">Admin</span>
                     </div>
                     <div className="flex items-center space-x-4 ml-auto">
                         <span className="text-sm text-gray-700 hidden sm:block">
                             Welcome, {session?.user?.name || 'Admin'}
                         </span>
-                        <div className="h-8 w-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                        <div className="h-8 w-8 rounded-full bg-primary-light flex items-center justify-center text-primary font-bold">
                             {session?.user?.name?.[0] || 'A'}
                         </div>
                     </div>

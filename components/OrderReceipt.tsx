@@ -83,7 +83,7 @@ export default function OrderReceipt({ order, onComplete }: OrderReceiptProps) {
             >
                 <div className="flex justify-between items-start mb-10">
                     <div>
-                        <h2 className="text-xl font-black text-blue-600 italic">GadgetBazarBd</h2>
+                        <h2 className="text-xl font-black text-primary italic">GadgetBazarBd</h2>
                         <p className="text-xs font-bold text-gray-400 tracking-widest mt-1">Official Order Summary</p>
                     </div>
                     <div className="text-right">
@@ -130,7 +130,7 @@ export default function OrderReceipt({ order, onComplete }: OrderReceiptProps) {
                     </div>
                 )}
 
-                <div className="bg-blue-600 p-8 rounded-3xl text-white flex justify-between items-center">
+                <div className="bg-primary p-8 rounded-3xl text-white flex justify-between items-center">
                     <div>
                         <p className="text-xs font-bold opacity-80 mb-1">Total Payable</p>
                         <p className="text-sm font-medium opacity-60">Status: {order.status}</p>
