@@ -13,16 +13,16 @@ export default function HeroBanner() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-light/30 rounded-full blur-3xl" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* Left: Text Content */}
-          <div className="space-y-8">
-            <div className="inline-flex items-center gap-2 bg-primary-soft text-primary px-4 py-2 rounded-full">
+          <div className="space-y-6">
+            <div className="inline-flex items-center gap-2 bg-primary-soft text-primary px-3.5 py-1.5 rounded-full">
               <Zap className="w-4 h-4" />
               <span className="text-xs font-bold tracking-wide">#1 Gadget Store in Bangladesh</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 leading-[1.05] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-[1.12] tracking-tight">
               Premium{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-dark">
                 Gadgets
@@ -34,22 +34,22 @@ export default function HeroBanner() {
               </span>
             </h1>
 
-            <p className="text-base md:text-lg text-gray-500 max-w-lg leading-relaxed">
+            <p className="text-sm sm:text-base text-gray-500 max-w-lg leading-relaxed">
               Discover the latest tech at unbeatable prices. From smartwatches to earbuds, we bring you
               quality gadgets with nationwide delivery and cash on payment.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 href="/shop"
-                className="group inline-flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-primary/25 hover:bg-primary-dark hover:shadow-xl hover:shadow-primary/35 hover:-translate-y-0.5 transition-all duration-300"
+                className="group inline-flex items-center gap-2 bg-primary text-white px-6 py-3.5 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-primary/25 hover:bg-primary-dark hover:shadow-xl hover:shadow-primary/35 hover:-translate-y-0.5 transition-all duration-300"
               >
                 Shop Now
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/shop?category=flash-sale"
-                className="inline-flex items-center gap-2 bg-white text-gray-700 px-8 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-gray-100 hover:shadow-xl hover:-translate-y-0.5 border border-gray-100 transition-all duration-300"
+                className="inline-flex items-center gap-2 bg-white text-gray-700 px-6 py-3.5 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-gray-100 hover:shadow-xl hover:-translate-y-0.5 border border-gray-100 transition-all duration-300"
               >
                 <Zap className="w-4 h-4 text-primary" />
                 Today&apos;s Deals
