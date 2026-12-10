@@ -30,7 +30,9 @@ export default function Navbar() {
     const cartItems = useCartStore((state) => state.items);
     const [mounted, setMounted] = useState(false);
     const profileRef = useRef<HTMLDivElement>(null);
+    const lastScrollY = useRef(0);
     const [scrolled, setScrolled] = useState(false);
+    const [isVisible, setIsVisible] = useState(true);
 
     const searchParams = useSearchParams();
 
@@ -41,7 +43,31 @@ export default function Navbar() {
         if (query) setSearchQuery(query);
         else setSearchQuery('');
 
-        const handleScroll = () => setScrolled(window.scrollY > 10);
+        lastScrollY.current = window.scrollY;
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+            setScrolled(currentScrollY > 10);
+
+            if (currentScrollY <= 10) {
+                setIsVisible(true);
+                lastScrollY.current = currentScrollY;
+                return;
+            }
+
+            if (Math.abs(currentScrollY - lastScrollY.current) < 5) {
+                return;
+            }
+
+            if (currentScrollY > lastScrollY.current) {
+                setIsVisible(false);
+                setIsProfileOpen(false);
+            } else {
+                setIsVisible(true);
+            }
+
+            lastScrollY.current = currentScrollY;
+        };
         window.addEventListener('scroll', handleScroll, { passive: true });
 
         const handleClickOutside = (event: MouseEvent) => {
@@ -90,6 +116,8 @@ export default function Navbar() {
 
             <nav
                 className={`sticky top-[3px] z-50 transition-all duration-300 ${
+                    isVisible || isMenuOpen ? 'translate-y-0' : '-translate-y-[calc(100%+4px)]'
+                } ${
                     scrolled
                         ? 'bg-dark/95 backdrop-blur-xl shadow-lg shadow-black/20 border-b border-white/[0.06]'
                         : 'bg-dark/90 backdrop-blur-md border-b border-white/[0.04]'
