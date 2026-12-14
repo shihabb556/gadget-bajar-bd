@@ -10,7 +10,7 @@ import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 
 function LogoMark() {
     return (
-        <span className="inline-flex items-center justify-center bg-white rounded-xl px-2.5 py-1.5 shadow-sm">
+        <span className="inline-flex items-center justify-center rounded-xl px-1 py-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 src="/logo/logo-1-hasib.png"
@@ -147,8 +147,8 @@ export default function Navbar() {
                         : '-translate-y-[calc(100%+4px)] opacity-0 pointer-events-none'
                 } ${
                     scrolled
-                        ? 'bg-dark/95 backdrop-blur-xl shadow-lg shadow-black/20 border-b border-white/[0.06]'
-                        : 'bg-dark/90 backdrop-blur-md border-b border-white/[0.04]'
+                        ? 'bg-white/95 backdrop-blur-xl shadow-md shadow-black/5 border-b border-gray-200/80'
+                        : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
                 }`}
             >
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -172,7 +172,7 @@ export default function Navbar() {
                                     <Link
                                         key={link.href}
                                         href={link.href}
-                                        className="relative px-4 py-2 text-[13px] font-semibold text-white/75 hover:text-white transition-colors duration-200 group"
+                                        className="relative px-4 py-2 text-[13px] font-semibold text-gray-700 hover:text-primary transition-colors duration-200 group"
                                     >
                                         {link.label}
                                         <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-primary rounded-full transition-all duration-300 group-hover:w-3/4" />
@@ -196,13 +196,13 @@ export default function Navbar() {
                                     placeholder="Search gadgets..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="w-full bg-white/[0.06] border-white/[0.08] focus:bg-white/[0.1] focus:border-primary/50 focus:ring-primary/20 rounded-full pl-11 pr-10 py-2.5 text-sm text-white placeholder:text-muted transition-all duration-300"
+                                    className="w-full bg-gray-100/80 border-gray-200 focus:bg-white focus:border-primary/50 focus:ring-primary/20 rounded-full pl-11 pr-10 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-300"
                                 />
                                 {searchQuery && (
                                     <button
                                         type="button"
                                         onClick={() => setSearchQuery('')}
-                                        className="absolute inset-y-0 right-3 flex items-center p-1.5 text-muted hover:text-white transition-colors"
+                                        className="absolute inset-y-0 right-3 flex items-center p-1.5 text-gray-400 hover:text-gray-700 transition-colors"
                                     >
                                         <X className="h-3.5 w-3.5" />
                                     </button>
@@ -215,11 +215,11 @@ export default function Navbar() {
                             {/* Cart */}
                             <Link
                                 href="/cart"
-                                className="relative p-2.5 text-white/70 hover:text-white hover:bg-white/[0.08] rounded-xl transition-all duration-200"
+                                className="relative p-2.5 text-gray-700 hover:text-primary hover:bg-gray-100 rounded-xl transition-all duration-200"
                             >
                                 <ShoppingBag className="h-[22px] w-[22px]" />
                                 {mounted && totalItems > 0 && (
-                                    <span className="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-primary rounded-full ring-2 ring-dark animate-in fade-in zoom-in duration-200">
+                                    <span className="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-primary rounded-full ring-2 ring-white animate-in fade-in zoom-in duration-200">
                                         {totalItems}
                                     </span>
                                 )}
@@ -229,22 +229,22 @@ export default function Navbar() {
                             <div className="relative" ref={profileRef}>
                                 <button
                                     onClick={() => setIsProfileOpen(!isProfileOpen)}
-                                    className="p-2.5 text-white/70 hover:text-white hover:bg-white/[0.08] rounded-xl transition-all duration-200"
+                                    className="p-2.5 text-gray-700 hover:text-primary hover:bg-gray-100 rounded-xl transition-all duration-200"
                                 >
                                     <User className="h-[22px] w-[22px]" />
                                 </button>
 
                                 {/* Profile Dropdown */}
                                 {isProfileOpen && (
-                                    <div className="absolute right-0 mt-3 w-72 bg-dark-soft/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/40 border border-white/[0.08] py-2 z-[9999] animate-in fade-in slide-in-from-top-2 duration-200">
+                                    <div className="absolute right-0 mt-3 w-72 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl shadow-black/10 border border-gray-100 py-2 z-[9999] animate-in fade-in slide-in-from-top-2 duration-200">
                                         {session ? (
                                             <>
                                                 {/* User Info */}
-                                                <div className="px-5 py-4 border-b border-white/[0.06] mb-1">
-                                                    <p className="text-sm font-bold text-white truncate">
+                                                <div className="px-5 py-4 border-b border-gray-100 mb-1">
+                                                    <p className="text-sm font-bold text-gray-900 truncate">
                                                         {session.user.name}
                                                     </p>
-                                                    <p className="text-xs text-muted truncate mt-0.5">
+                                                    <p className="text-xs text-gray-500 truncate mt-0.5">
                                                         {session.user.email}
                                                     </p>
                                                 </div>
@@ -253,27 +253,27 @@ export default function Navbar() {
                                                 <div className="px-2">
                                                     <Link
                                                         href="/track-order"
-                                                        className="flex items-center gap-3 px-3 py-2.5 text-sm text-white/75 hover:text-white hover:bg-white/[0.06] rounded-xl transition-all duration-150"
+                                                        className="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-all duration-150"
                                                     >
-                                                        <Search className="h-4 w-4 text-muted" />
+                                                        <Search className="h-4 w-4 text-gray-400" />
                                                         <span className="flex-1">Track Order</span>
-                                                        <ChevronRight className="h-3.5 w-3.5 text-muted" />
+                                                        <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
                                                     </Link>
                                                     <Link
                                                         href="/profile"
-                                                        className="flex items-center gap-3 px-3 py-2.5 text-sm text-white/75 hover:text-white hover:bg-white/[0.06] rounded-xl transition-all duration-150"
+                                                        className="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-all duration-150"
                                                     >
-                                                        <User className="h-4 w-4 text-muted" />
+                                                        <User className="h-4 w-4 text-gray-400" />
                                                         <span className="flex-1">My Profile</span>
-                                                        <ChevronRight className="h-3.5 w-3.5 text-muted" />
+                                                        <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
                                                     </Link>
                                                     <Link
                                                         href="/profile"
-                                                        className="flex items-center gap-3 px-3 py-2.5 text-sm text-white/75 hover:text-white hover:bg-white/[0.06] rounded-xl transition-all duration-150"
+                                                        className="flex items-center gap-3 px-3 py-2.5 text-sm text-gray-700 hover:text-gray-900 hover:bg-gray-50 rounded-xl transition-all duration-150"
                                                     >
-                                                        <Package className="h-4 w-4 text-muted" />
+                                                        <Package className="h-4 w-4 text-gray-400" />
                                                         <span className="flex-1">My Orders</span>
-                                                        <ChevronRight className="h-3.5 w-3.5 text-muted" />
+                                                        <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
                                                     </Link>
                                                     {session.user.role === 'ADMIN' && (
                                                         <Link
@@ -288,7 +288,7 @@ export default function Navbar() {
                                                 </div>
 
                                                 {/* Logout */}
-                                                <div className="border-t border-white/[0.06] mt-1 pt-1 px-2">
+                                                <div className="border-t border-gray-100 mt-1 pt-1 px-2">
                                                     <button
                                                         onClick={() => signOut()}
                                                         className="flex items-center gap-3 w-full px-3 py-2.5 text-sm text-error hover:text-error/80 hover:bg-error/10 rounded-xl transition-all duration-150 font-medium"
@@ -300,7 +300,7 @@ export default function Navbar() {
                                             </>
                                         ) : (
                                             <div className="p-5 space-y-3">
-                                                <p className="text-sm text-white/75 font-medium">
+                                                <p className="text-sm text-gray-700 font-medium">
                                                     Welcome to Gadget Bazar BD
                                                 </p>
                                                 <Link href="/auth/login" className="block">
@@ -310,7 +310,7 @@ export default function Navbar() {
                                                 </Link>
                                                 <Link
                                                     href="/auth/register"
-                                                    className="block text-center text-xs text-muted font-medium hover:text-primary transition-colors"
+                                                    className="block text-center text-xs text-gray-500 font-medium hover:text-primary transition-colors"
                                                 >
                                                     Don&apos;t have an account? Sign Up
                                                 </Link>
@@ -324,7 +324,7 @@ export default function Navbar() {
                             <div className="flex items-center md:hidden">
                                 <button
                                     onClick={() => setIsMenuOpen(!isMenuOpen)}
-                                    className="p-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/[0.08] transition-all duration-200"
+                                    className="p-2.5 rounded-xl text-gray-700 hover:text-primary hover:bg-gray-100 transition-all duration-200"
                                 >
                                     {isMenuOpen ? (
                                         <X className="h-[22px] w-[22px]" />
@@ -341,20 +341,20 @@ export default function Navbar() {
                 <div className="md:hidden px-4 pb-4">
                     <form onSubmit={handleSearch} className="relative">
                         <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                            <Search className="h-4 w-4 text-muted" />
+                            <Search className="h-4 w-4 text-gray-400" />
                         </div>
                         <Input
                             type="search"
                             placeholder="Search gadgets..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full bg-white/[0.06] border-white/[0.08] focus:bg-white/[0.1] focus:border-primary/50 rounded-full pl-11 pr-10 py-2.5 text-sm text-white placeholder:text-muted transition-all duration-300"
+                            className="w-full bg-gray-100/80 border-gray-200 focus:bg-white focus:border-primary/50 rounded-full pl-11 pr-10 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all duration-300"
                         />
                         {searchQuery && (
                             <button
                                 type="button"
                                 onClick={() => setSearchQuery('')}
-                                className="absolute inset-y-0 right-3 flex items-center p-2 text-muted hover:text-white transition-colors"
+                                className="absolute inset-y-0 right-3 flex items-center p-2 text-gray-400 hover:text-gray-700 transition-colors"
                             >
                                 <X className="h-4 w-4" />
                             </button>
@@ -364,7 +364,7 @@ export default function Navbar() {
 
                 {/* Mobile Navigation Menu */}
                 {isMenuOpen && (
-                    <div className="md:hidden border-t border-white/[0.06] bg-dark/95 backdrop-blur-xl animate-in slide-in-from-top-4 duration-300">
+                    <div className="md:hidden border-t border-gray-100 bg-white/95 backdrop-blur-xl animate-in slide-in-from-top-4 duration-300">
                         <div className="px-4 pt-4 pb-6 space-y-1">
                             {[
                                 { href: '/', label: 'Home' },
@@ -375,10 +375,10 @@ export default function Navbar() {
                                     key={link.href}
                                     href={link.href}
                                     onClick={() => setIsMenuOpen(false)}
-                                    className="flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-white/75 hover:text-white hover:bg-white/[0.06] rounded-xl transition-all duration-200"
+                                    className="flex items-center justify-between px-4 py-3.5 text-sm font-semibold text-gray-700 hover:text-primary hover:bg-gray-50 rounded-xl transition-all duration-200"
                                 >
                                     {link.label}
-                                    <ChevronRight className="h-4 w-4 text-muted" />
+                                    <ChevronRight className="h-4 w-4 text-gray-400" />
                                 </Link>
                             ))}
                         </div>

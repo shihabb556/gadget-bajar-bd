@@ -2,22 +2,22 @@ import React from 'react';
 
 export function NavbarSkeleton() {
   return (
-    <div className="h-[75px] w-full bg-dark/95 border-b border-white/[0.06] sticky top-0 z-50">
+    <div className="h-[75px] w-full bg-white/95 border-b border-gray-100 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between">
         <div className="flex items-center gap-8">
-          <div className="h-10 w-28 rounded-xl bg-white/10 animate-pulse" />
+          <div className="h-10 w-28 rounded-xl bg-gray-100 animate-pulse" />
           <div className="hidden md:flex items-center gap-4">
-            <div className="h-4 w-14 rounded bg-white/10 animate-pulse" />
-            <div className="h-4 w-14 rounded bg-white/10 animate-pulse" />
-            <div className="h-4 w-20 rounded bg-white/10 animate-pulse" />
+            <div className="h-4 w-14 rounded bg-gray-100 animate-pulse" />
+            <div className="h-4 w-14 rounded bg-gray-100 animate-pulse" />
+            <div className="h-4 w-20 rounded bg-gray-100 animate-pulse" />
           </div>
         </div>
         <div className="hidden md:block flex-1 max-w-md mx-8">
-          <div className="h-10 w-full rounded-full bg-white/10 animate-pulse" />
+          <div className="h-10 w-full rounded-full bg-gray-100 animate-pulse" />
         </div>
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-white/10 animate-pulse" />
-          <div className="h-10 w-10 rounded-xl bg-white/10 animate-pulse" />
+          <div className="h-10 w-10 rounded-xl bg-gray-100 animate-pulse" />
+          <div className="h-10 w-10 rounded-xl bg-gray-100 animate-pulse" />
         </div>
       </div>
     </div>
