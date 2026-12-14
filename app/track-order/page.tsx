@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import { Button } from '@/components/ui/shared';
+import { NavbarSkeleton } from '@/components/ui/Skeletons';
 import { Search, Package, MapPin, Clock, CreditCard, Download, Printer } from 'lucide-react';
 import * as htmlToImage from 'html-to-image';
 import { jsPDF } from 'jspdf';
@@ -92,7 +93,9 @@ export default function TrackOrderPage() {
 
     return (
         <div className="min-h-screen bg-gray-50 pb-12">
-            <Navbar />
+            <Suspense fallback={<NavbarSkeleton />}>
+                <Navbar />
+            </Suspense>
 
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div className="text-center mb-12">
@@ -114,10 +117,11 @@ export default function TrackOrderPage() {
                         </div>
                         <Button
                             type="submit"
-                            disabled={loading}
-                            className="px-10 py-4 h-auto rounded-2xl bg-primary hover:bg-primary-dark font-black   tracking-widest text-xs"
+                            isLoading={loading}
+                            loadingText="Searching..."
+                            className="px-10 py-4 h-auto rounded-2xl bg-primary hover:bg-primary-dark font-black tracking-widest text-xs"
                         >
-                            {loading ? 'Searching...' : 'Track Now'}
+                            Track Now
                         </Button>
                     </form>
 

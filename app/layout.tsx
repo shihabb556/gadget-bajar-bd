@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import { NextAuthProvider } from "@/components/providers/NextAuthProvider";
 import { Toaster } from 'react-hot-toast';
@@ -8,6 +9,7 @@ import { authOptions } from "@/lib/auth";
 
 import Footer from "@/components/Footer";
 import MetaPixel from "@/components/MetaPixel";
+import NavigationProgress from "@/components/ui/NavigationProgress";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -26,6 +28,15 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: [
+      { url: '/favicon_io/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon_io/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/favicon_io/apple-touch-icon.png',
+  },
+  manifest: '/favicon_io/site.webmanifest',
   openGraph: {
     type: "website",
     locale: "en_BD",
@@ -61,6 +72,9 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
         <MetaPixel />
         <NextAuthProvider session={session}>
           <div className="flex flex-col min-h-screen">

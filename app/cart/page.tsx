@@ -6,7 +6,10 @@ import { Button } from '@/components/ui/shared';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Trash2, Plus, Minus, Search, ShoppingBag } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import CartLoading from './loading';
+import { NavbarSkeleton } from '@/components/ui/Skeletons';
 
 const colorName = (color: any): string =>
     typeof color === 'object' ? color?.name || '' : color || '';
@@ -14,14 +17,21 @@ const colorName = (color: any): string =>
 export default function CartPage() {
     const { items, removeFromCart, updateQuantity, total } = useCartStore();
     const [mounted, setMounted] = useState(false);
+    const [isPendingCheckout, startCheckoutTransition] = useTransition();
+    const router = useRouter();
 
-    useEffect(() => setMounted(true), []);
+    useEffect(() => {
+        setMounted(true);
+        router.prefetch('/checkout');
+    }, [router]);
 
-    if (!mounted) return null;
+    if (!mounted) return <CartLoading />;
 
     return (
         <div className="min-h-screen bg-gray-50">
-            <Navbar />
+            <Suspense fallback={<NavbarSkeleton />}>
+                <Navbar />
+            </Suspense>
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <h1 className="text-xl font-bold text-dark mb-8">Shopping Cart</h1>
@@ -119,9 +129,14 @@ export default function CartPage() {
                             <p className="text-sm text-gray-500 mt-1">Shipping and taxes calculated at checkout.</p>
 
                             <div className="pt-4">
-                                <Link href="/checkout" className="w-full">
-                                    <Button className="w-full py-3">Proceed to Checkout</Button>
-                                </Link>
+                                <Button
+                                    onClick={() => startCheckoutTransition(() => router.push('/checkout'))}
+                                    isLoading={isPendingCheckout}
+                                    loadingText="Processing..."
+                                    className="w-full py-3"
+                                >
+                                    Proceed to Checkout
+                                </Button>
                             </div>
                         </div>
                     </div>

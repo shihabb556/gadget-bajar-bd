@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react';
-import { ShoppingBag, User, Search, Menu, X, LogOut, Settings, Package, ChevronRight } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
+import { ShoppingBag, User, Search, Menu, X, LogOut, Settings, Package, ChevronRight, Loader2 } from 'lucide-react';
+import { useState, useEffect, useRef, useTransition } from 'react';
 import { useCartStore } from '@/lib/store';
 import { Button, Input } from './ui/shared';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 
 function LogoMark() {
     return (
@@ -24,6 +24,8 @@ function LogoMark() {
 export default function Navbar() {
     const { data: session } = useSession();
     const router = useRouter();
+    const pathname = usePathname();
+    const [isPending, startTransition] = useTransition();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
@@ -38,35 +40,42 @@ export default function Navbar() {
 
     useEffect(() => {
         setMounted(true);
-
-        const query = searchParams.get('search');
-        if (query) setSearchQuery(query);
-        else setSearchQuery('');
+        router.prefetch('/shop');
+        router.prefetch('/cart');
+        router.prefetch('/track-order');
 
         lastScrollY.current = window.scrollY;
+        let ticking = false;
 
-        const handleScroll = () => {
-            const currentScrollY = window.scrollY;
+        const updateHeaderOnScroll = () => {
+            const currentScrollY = Math.max(0, window.scrollY);
             setScrolled(currentScrollY > 10);
 
-            if (currentScrollY <= 10) {
+            if (currentScrollY <= 20) {
                 setIsVisible(true);
                 lastScrollY.current = currentScrollY;
+                ticking = false;
                 return;
             }
 
-            if (Math.abs(currentScrollY - lastScrollY.current) < 5) {
-                return;
+            const delta = currentScrollY - lastScrollY.current;
+            if (Math.abs(delta) >= 12) {
+                if (delta > 0) {
+                    setIsVisible(false);
+                    setIsProfileOpen(false);
+                } else {
+                    setIsVisible(true);
+                }
+                lastScrollY.current = currentScrollY;
             }
+            ticking = false;
+        };
 
-            if (currentScrollY > lastScrollY.current) {
-                setIsVisible(false);
-                setIsProfileOpen(false);
-            } else {
-                setIsVisible(true);
+        const handleScroll = () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateHeaderOnScroll);
+                ticking = true;
             }
-
-            lastScrollY.current = currentScrollY;
         };
         window.addEventListener('scroll', handleScroll, { passive: true });
 
@@ -80,33 +89,50 @@ export default function Navbar() {
             document.removeEventListener('mousedown', handleClickOutside);
             window.removeEventListener('scroll', handleScroll);
         };
-    }, []);
+    }, [router]);
+
+    useEffect(() => {
+        const query = searchParams.get('search') || '';
+        setSearchQuery(query);
+    }, [searchParams]);
 
     const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            if (mounted) {
-                const params = new URLSearchParams(searchParams.toString());
-                const currentSearch = params.get('search') || '';
+    const navigateSearch = (rawQuery: string) => {
+        const trimmed = rawQuery.trim();
+        const currentSearch = searchParams.get('search') || '';
+        if (trimmed === currentSearch) return;
 
-                if (searchQuery.trim() !== currentSearch) {
-                    if (searchQuery.trim()) {
-                        params.set('search', searchQuery.trim());
-                    } else {
-                        params.delete('search');
-                    }
-                    const newPath = params.toString() ? `/?${params.toString()}` : '/';
-                    router.push(newPath);
-                }
-            }
-        }, 600);
+        if (!trimmed && pathname !== '/shop') return;
+
+        const params = new URLSearchParams(pathname === '/shop' ? searchParams.toString() : '');
+        if (trimmed) {
+            params.set('search', trimmed);
+            params.delete('page');
+        } else {
+            params.delete('search');
+            params.delete('page');
+        }
+        const queryStr = params.toString();
+        const newPath = queryStr ? `/shop?${queryStr}` : '/shop';
+        startTransition(() => {
+            router.push(newPath);
+        });
+    };
+
+    useEffect(() => {
+        if (!mounted) return;
+        const timer = setTimeout(() => {
+            navigateSearch(searchQuery);
+        }, 450);
 
         return () => clearTimeout(timer);
-    }, [searchQuery, router, mounted, searchParams]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [searchQuery, mounted]);
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault();
+        navigateSearch(searchQuery);
     };
 
     return (
@@ -115,8 +141,10 @@ export default function Navbar() {
             <div className="h-[3px] w-full bg-primary fixed top-0 z-[60]" />
 
             <nav
-                className={`sticky top-[3px] z-50 transition-all duration-300 ${
-                    isVisible || isMenuOpen ? 'translate-y-0' : '-translate-y-[calc(100%+4px)]'
+                className={`sticky top-[3px] z-50 will-change-transform transition-[transform,opacity,background-color,box-shadow] duration-300 ease-out ${
+                    isVisible || isMenuOpen
+                        ? 'translate-y-0 opacity-100 pointer-events-auto'
+                        : '-translate-y-[calc(100%+4px)] opacity-0 pointer-events-none'
                 } ${
                     scrolled
                         ? 'bg-dark/95 backdrop-blur-xl shadow-lg shadow-black/20 border-b border-white/[0.06]'
@@ -157,7 +185,11 @@ export default function Navbar() {
                         <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md mx-8">
                             <div className="relative w-full group">
                                 <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
-                                    <Search className="h-4 w-4 text-muted transition-colors group-focus-within:text-primary" />
+                                    {isPending ? (
+                                        <Loader2 className="h-4 w-4 text-primary animate-spin" />
+                                    ) : (
+                                        <Search className="h-4 w-4 text-muted transition-colors group-focus-within:text-primary" />
+                                    )}
                                 </div>
                                 <Input
                                     type="search"

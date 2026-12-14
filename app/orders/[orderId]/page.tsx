@@ -8,6 +8,7 @@ import { CheckCircle, Download, Package, ArrowRight, Printer, Loader2, Clock, Ma
 import * as htmlToImage from 'html-to-image';
 import { toast } from 'react-hot-toast';
 import { jsPDF } from 'jspdf';
+import { NavbarSkeleton } from '@/components/ui/Skeletons';
 
 function OrderDetailsContent() {
     const params = useParams();
@@ -124,7 +125,9 @@ function OrderDetailsContent() {
 
     return (
         <div className="min-h-screen bg-gray-50 pb-20">
-            <Navbar />
+            <Suspense fallback={<NavbarSkeleton />}>
+                <Navbar />
+            </Suspense>
 
             <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/shared';
 import { Trash2, UserCog, ShieldAlert } from 'lucide-react';
 import { toast } from 'react-hot-toast';
@@ -136,14 +137,12 @@ export default function UsersPage() {
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <div className="text-sm font-bold text-gray-700">{user.orderCount || 0}</div>
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                className="h-6 px-1 text-[10px] text-primary hover:text-primary-dark underline"
-                                                onClick={() => window.location.href = `/admin/orders?userId=${user._id}`}
+                                            <Link
+                                                href={`/admin/orders?userId=${user._id}`}
+                                                className="inline-flex items-center h-6 px-1 text-[10px] font-medium text-primary hover:text-primary-dark underline"
                                             >
                                                 View all
-                                            </Button>
+                                            </Link>
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${user.isActive ? 'bg-success-soft text-success' : 'bg-error-soft text-error'

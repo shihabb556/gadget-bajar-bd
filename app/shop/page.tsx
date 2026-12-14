@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import BannerSlider from '@/components/BannerSlider';
 import ProductCard from '@/components/ProductCard';
@@ -5,13 +6,13 @@ import FilterSidebar from '@/components/FilterSidebar';
 import MobileFilterDrawer from '@/components/MobileFilterDrawer';
 import dbConnect from '@/lib/db';
 import { Product, Category } from '@/models/schema';
+import { getActiveCategories } from '@/lib/queries';
 import Link from 'next/link';
 import { Button } from '@/components/ui/shared';
 import { Search } from 'lucide-react';
-
 import { Metadata } from 'next';
-
 import ProductPagination from '@/components/ProductPagination';
+import { NavbarSkeleton, ProductGridSkeleton } from '@/components/ui/Skeletons';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,24 +36,26 @@ export async function generateMetadata({ searchParams }: {
   };
 }
 
-async function getProducts(params: {
+interface ShopSearchParams {
   category?: string;
   search?: string;
   minPrice?: string;
   maxPrice?: string;
   availability?: string;
   page?: string;
-}) {
+}
+
+async function getProducts(params: ShopSearchParams) {
   await dbConnect();
   const query: any = { isActive: true };
-  const page = parseInt(params.page || '1');
+  const page = Math.max(1, parseInt(params.page || '1') || 1);
   const limit = 12;
   const skip = (page - 1) * limit;
 
   if (params.category) {
     const categorySlugs = params.category.split(',');
-    const categories = await Category.find({ slug: { $in: categorySlugs } });
-    const categoryNames = categories.map(c => c.name);
+    const categories = await Category.find({ slug: { $in: categorySlugs } }).lean();
+    const categoryNames = categories.map((c: any) => c.name);
     query.$or = [
       { category: { $in: categoryNames } },
       { subCategory: { $in: categoryNames } }
@@ -83,93 +86,110 @@ async function getProducts(params: {
   }
 
   const [products, total] = await Promise.all([
-    Product.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit),
+    Product.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
     Product.countDocuments(query)
   ]);
 
   return {
-    products,
+    products: JSON.parse(JSON.stringify(products)),
     total,
     totalPages: Math.ceil(total / limit),
     currentPage: page
   };
 }
 
-async function getCategories() {
-  await dbConnect();
-  return Category.find({ isActive: true }).sort({ name: 1 });
+async function ShopProductGrid({ params }: { params: ShopSearchParams }) {
+  const { products, total, totalPages, currentPage } = await getProducts(params);
+
+  return (
+    <>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <div className="h-1 w-8 bg-primary rounded-full"></div>
+            <span className="text-[10px] font-black text-primary tracking-widest">Our Selection</span>
+          </div>
+          <h1 className="text-xl md:text-xl font-black text-dark tracking-tighter italic">
+            {params.search ? `Results for "${params.search}"` : params.category ? 'Category Items' : 'Explore Gadgets'}
+          </h1>
+          <p className="text-sm font-bold text-muted tracking-wider">
+            Found {total} high-quality gadgets
+          </p>
+        </div>
+      </div>
+
+      {products.length > 0 ? (
+        <>
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-4 lg:gap-5">
+            {products.map((product: any) => (
+              <ProductCard key={product._id.toString()} product={product} />
+            ))}
+          </div>
+          <ProductPagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            searchParams={params}
+          />
+        </>
+      ) : (
+        <div className="py-24 text-center bg-white rounded-[3rem] border border-gray-100 shadow-sm px-8">
+          <div className="h-20 w-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Search className="w-8 h-8 text-gray-300" />
+          </div>
+          <h2 className="text-xl font-black text-dark italic tracking-tighter mb-2">No matching products found</h2>
+          <p className="text-muted font-bold text-xs tracking-widest max-w-xs mx-auto">
+            Try adjusting your filters or search query to find what you&apos;re looking for.
+          </p>
+          <Link href="/shop" className="inline-block mt-8">
+            <Button variant="outline" className="rounded-2xl px-8 border-gray-200 text-gray-600 font-black text-[10px] tracking-[0.2em] shadow-lg shadow-gray-100">Clear All Filters</Button>
+          </Link>
+        </div>
+      )}
+    </>
+  );
 }
 
 export default async function ShopPage({ searchParams }: {
-  searchParams: Promise<{
-    category?: string;
-    search?: string;
-    minPrice?: string;
-    maxPrice?: string;
-    availability?: string;
-    page?: string;
-  }>
+  searchParams: Promise<ShopSearchParams>
 }) {
-  const params = await searchParams;
-  const { products, total, totalPages, currentPage } = await getProducts(params);
-  const categories = await getCategories();
+  const [params, categories] = await Promise.all([
+    searchParams,
+    getActiveCategories(),
+  ]);
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      <Suspense fallback={<NavbarSkeleton />}>
+        <Navbar />
+      </Suspense>
 
       {!params.category && !params.search && <BannerSlider />}
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <MobileFilterDrawer categories={JSON.parse(JSON.stringify(categories))} />
+        <MobileFilterDrawer categories={categories} />
         <div className="lg:flex gap-12 items-start">
           <div className="hidden lg:block w-72 shrink-0">
-            <FilterSidebar categories={JSON.parse(JSON.stringify(categories))} />
+            <Suspense fallback={<div className="h-96 bg-white rounded-[2.5rem] border border-gray-100 animate-pulse" />}>
+              <FilterSidebar categories={categories} />
+            </Suspense>
           </div>
 
           <div className="flex-1">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <div className="h-1 w-8 bg-primary rounded-full"></div>
-                  <span className="text-[10px] font-black text-primary   tracking-widest">Our Selection</span>
+            <Suspense
+              key={JSON.stringify(params)}
+              fallback={
+                <div className="space-y-8">
+                  <div className="space-y-2">
+                    <div className="h-3 w-24 bg-gray-200 rounded animate-pulse" />
+                    <div className="h-7 w-48 bg-gray-200 rounded animate-pulse" />
+                    <div className="h-4 w-36 bg-gray-100 rounded animate-pulse" />
+                  </div>
+                  <ProductGridSkeleton count={6} />
                 </div>
-                <h1 className="text-xl md:text-xl font-black text-dark tracking-tighter   italic">
-                  {params.search ? `Results for "${params.search}"` : params.category ? 'Category Items' : 'Explore Gadgets'}
-                </h1>
-                <p className="text-sm font-bold text-muted   tracking-wider">
-                  Found {total} high-quality gadgets
-                </p>
-              </div>
-            </div>
-
-            {products.length > 0 ? (
-              <>
-                <div className="grid grid-cols-2 xl:grid-cols-3 gap-2 md:gap-5 xl:gap-8">
-                  {products.map((product) => (
-                    <ProductCard key={product._id.toString()} product={JSON.parse(JSON.stringify(product))} />
-                  ))}
-                </div>
-                <ProductPagination
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  searchParams={params}
-                />
-              </>
-            ) : (
-              <div className="py-24 text-center bg-white rounded-[3rem] border border-gray-100 shadow-sm px-8">
-                <div className="h-20 w-20 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Search className="w-8 h-8 text-gray-300" />
-                </div>
-                <h2 className="text-xl font-black text-dark   italic tracking-tighter mb-2">No matching products found</h2>
-                <p className="text-muted font-bold   text-xs tracking-widest max-w-xs mx-auto">
-                  Try adjusting your filters or search query to find what you&apos;re looking for.
-                </p>
-                <Link href="/shop" className="inline-block mt-8">
-                  <Button variant="outline" className="rounded-2xl px-8 border-gray-200 text-gray-600 font-black   text-[10px] tracking-[0.2em] shadow-lg shadow-gray-100">Clear All Filters</Button>
-                </Link>
-              </div>
-            )}
+              }
+            >
+              <ShopProductGrid params={params} />
+            </Suspense>
           </div>
         </div>
       </main>

@@ -133,10 +133,11 @@ export default function RegisterPage() {
                     <div>
                         <Button
                             type="submit"
-                            disabled={loading}
+                            isLoading={loading}
+                            loadingText="Creating Account..."
                             className="group relative flex w-full justify-center rounded-md border border-transparent bg-primary py-2 px-4 text-sm font-medium text-white! hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                         >
-                            {loading ? 'Creating account...' : 'Sign up'}
+                            Sign up
                         </Button>
                     </div>
                 </form>

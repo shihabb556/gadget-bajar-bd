@@ -9,6 +9,7 @@ import { Download, Package } from 'lucide-react';
 import { Button } from '@/components/ui/shared';
 import OrderReceipt from '@/components/OrderReceipt';
 import { profileSchema, ProfileInput } from '@/lib/validations';
+import { NavbarSkeleton } from '@/components/ui/Skeletons';
 
 function ProfileContent() {
     const { data: session } = useSession();
@@ -123,7 +124,9 @@ function ProfileContent() {
     return (
         <>
             <div className="min-h-screen bg-gray-50 pb-12">
-                <Navbar />
+                <Suspense fallback={<NavbarSkeleton />}>
+                    <Navbar />
+                </Suspense>
 
                 <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     {orderSuccess && (

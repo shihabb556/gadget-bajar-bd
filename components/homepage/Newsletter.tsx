@@ -3,18 +3,26 @@
 import { useState } from 'react';
 import { Mail, Check } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { Button } from '@/components/ui/shared';
 
 export default function Newsletter() {
   const [email, setEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
+    if (!email.trim() || submitting) return;
+
+    setSubmitting(true);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 300));
       setSubmitted(true);
       setEmail('');
       toast.success('Thanks for subscribing!');
       setTimeout(() => setSubmitted(false), 3000);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -52,9 +60,11 @@ export default function Newsletter() {
                   className="w-full pl-12 pr-4 py-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/50 text-sm focus:outline-none focus:bg-white/20 focus:border-primary/50 transition-all"
                 />
               </div>
-              <button
+              <Button
                 type="submit"
-                className="inline-flex items-center gap-2 bg-primary text-white px-6 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg hover:bg-primary-dark hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap"
+                isLoading={submitting}
+                loadingText="Subscribing..."
+                className="h-auto inline-flex items-center gap-2 bg-primary text-white px-6 py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg hover:bg-primary-dark hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap"
               >
                 {submitted ? (
                   <>
@@ -64,7 +74,7 @@ export default function Newsletter() {
                 ) : (
                   'Subscribe'
                 )}
-              </button>
+              </Button>
             </form>
           </div>
         </div>

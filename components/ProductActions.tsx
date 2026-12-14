@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useTransition } from 'react';
 import { useCartStore } from '@/lib/store';
 import { Button } from '@/components/ui/shared';
 import { Minus, Plus, ShoppingCart, Zap } from 'lucide-react';
@@ -17,6 +17,8 @@ export default function ProductActions({
 }) {
     const { addToCart } = useCartStore();
     const [quantity, setQuantity] = useState(1);
+    const [isAdding, setIsAdding] = useState(false);
+    const [isBuying, startBuyingTransition] = useTransition();
     const [selectedColor, setSelectedColor] = useState<string>(
         (typeof product.colors?.[0] === 'object' ? product.colors[0].name : product.colors?.[0]) || ''
     );
@@ -47,13 +49,15 @@ export default function ProductActions({
         }
     }, [product._id]);
 
-    const handleAddToCart = () => {
-        if (product.stock > 0) {
-            if (product.colors && product.colors.length > 0 && !selectedColor) {
-                toast.error('Please select a color');
-                return;
-            }
+    const handleAddToCart = async () => {
+        if (product.stock <= 0 || isAdding) return;
+        if (product.colors && product.colors.length > 0 && !selectedColor) {
+            toast.error('Please select a color');
+            return;
+        }
 
+        setIsAdding(true);
+        try {
             // Find the image for the selected color
             const colorObj = product.colors?.find((c: any) => (typeof c === 'object' ? c.name : c) === selectedColor);
             const colorImage = typeof colorObj === 'object' ? colorObj.image : undefined;
@@ -69,30 +73,33 @@ export default function ProductActions({
                 value: effectivePrice * quantity,
             });
             toast.success(`${quantity} ${product.name} ${selectedColor ? `(${selectedColor})` : ''} added to cart!`);
+        } finally {
+            setTimeout(() => setIsAdding(false), 300);
         }
     };
 
     const handleBuyNow = () => {
-        if (product.stock > 0) {
-            if (product.colors && product.colors.length > 0 && !selectedColor) {
-                toast.error('Please select a color');
-                return;
-            }
-
-            // Find the image for the selected color
-            const colorObj = product.colors?.find((c: any) => (typeof c === 'object' ? c.name : c) === selectedColor);
-            const colorImage = typeof colorObj === 'object' ? colorObj.image : undefined;
-
-            addToCart(product, selectedColor, colorImage);
-            const effectivePrice = (product.discountPrice && product.discountPrice > 0) ? product.discountPrice : product.price;
-            // AddToCart pixel event (also fires on Buy Now)
-            pixelAddToCart({
-                content_ids: [product._id],
-                content_name: product.name,
-                value: effectivePrice,
-            });
-            router.push('/checkout');
+        if (product.stock <= 0 || isBuying) return;
+        if (product.colors && product.colors.length > 0 && !selectedColor) {
+            toast.error('Please select a color');
+            return;
         }
+
+        // Find the image for the selected color
+        const colorObj = product.colors?.find((c: any) => (typeof c === 'object' ? c.name : c) === selectedColor);
+        const colorImage = typeof colorObj === 'object' ? colorObj.image : undefined;
+
+        addToCart(product, selectedColor, colorImage);
+        const effectivePrice = (product.discountPrice && product.discountPrice > 0) ? product.discountPrice : product.price;
+        // AddToCart pixel event (also fires on Buy Now)
+        pixelAddToCart({
+            content_ids: [product._id],
+            content_name: product.name,
+            value: effectivePrice,
+        });
+        startBuyingTransition(() => {
+            router.push('/checkout');
+        });
     };
 
     return (
@@ -151,16 +158,20 @@ export default function ProductActions({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Button
                     onClick={handleAddToCart}
+                    isLoading={isAdding}
+                    loadingText="Adding..."
                     disabled={product.stock <= 0}
-                    className="h-16 rounded-2xl bg-primary hover:bg-primary-dark text-white font-black   tracking-[0.2em] text-xs gap-3 shadow-xl shadow-primary/25 transition-all active:scale-95"
+                    className="h-16 rounded-2xl bg-primary hover:bg-primary-dark text-white font-black tracking-[0.2em] text-xs gap-3 shadow-xl shadow-primary/25 transition-all active:scale-95"
                 >
                     <ShoppingCart className="h-4 w-4" /> Add to Cart
                 </Button>
                 <Button
                     onClick={handleBuyNow}
+                    isLoading={isBuying}
+                    loadingText="Processing..."
                     disabled={product.stock <= 0}
                     variant="outline"
-                    className="h-16 rounded-2xl border-2 border-dark bg-dark text-white hover:bg-dark-soft font-black   tracking-[0.2em] text-xs gap-3 transition-all active:scale-95"
+                    className="h-16 rounded-2xl border-2 border-dark bg-dark text-white hover:bg-dark-soft font-black tracking-[0.2em] text-xs gap-3 transition-all active:scale-95"
                 >
                     <Zap className="h-4 w-4" /> Buy It Now
                 </Button>

@@ -1,16 +1,17 @@
+import { Suspense } from 'react';
 import Navbar from '@/components/Navbar';
-import dbConnect from '@/lib/db';
-import { Product } from '@/models/schema';
+import { getProductBySlug, getRelatedProducts } from '@/lib/queries';
 import { notFound } from 'next/navigation';
 import ProductView from '@/components/ProductView';
 import ProductCard from '@/components/ProductCard';
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { Metadata } from 'next';
+import { NavbarSkeleton, SectionProductsSkeleton } from '@/components/ui/Skeletons';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
-    const product = await getProduct(slug);
+    const product = await getProductBySlug(slug);
 
     if (!product) {
         return {
@@ -36,31 +37,38 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
 }
 
-async function getProduct(slug: string) {
-    await dbConnect();
-    const product = await Product.findOne({ slug, isActive: true });
-    return product ? JSON.parse(JSON.stringify(product)) : null;
-}
+async function RelatedProductsSection({ category, currentId }: { category: string; currentId: string }) {
+    const relatedProducts = await getRelatedProducts(category, currentId);
 
-async function getRelatedProducts(category: string, currentId: string) {
-    await dbConnect();
-    const related = await Product.find({
-        category,
-        isActive: true,
-        _id: { $ne: currentId }
-    }).limit(4);
-    return JSON.parse(JSON.stringify(related));
+    if (relatedProducts.length === 0) return null;
+
+    return (
+        <div className="mt-24">
+            <div className="flex items-center justify-between mb-12">
+                <h2 className="text-xl font-black text-gray-700 italic tracking-tighter flex items-center gap-3">
+                    <div className="h-8 w-1.5 bg-primary rounded-full" />
+                    Related Products
+                </h2>
+                <Link href={`/shop?category=${category}`} className="text-xs font-black text-primary tracking-widest hover:translate-x-1 transition-transform flex items-center gap-1">
+                    View All <ChevronRight className="h-4 w-4" />
+                </Link>
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 lg:gap-5">
+                {relatedProducts.map((p: any) => (
+                    <ProductCard key={p._id} product={p} />
+                ))}
+            </div>
+        </div>
+    );
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
-    const product = await getProduct(slug);
+    const product = await getProductBySlug(slug);
 
     if (!product) {
         notFound();
     }
-
-    const relatedProducts = await getRelatedProducts(product.category, product._id);
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -89,11 +97,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <Navbar />
+            <Suspense fallback={<NavbarSkeleton />}>
+                <Navbar />
+            </Suspense>
 
-            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 ">
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
                 {/* Breadcrumbs */}
-                <nav className="flex items-center gap-2 text-[10px] font-black   tracking-[0.2em] text-gray-400 mb-8 overflow-x-auto whitespace-nowrap pb-2">
+                <nav className="flex items-center gap-2 text-[10px] font-black tracking-[0.2em] text-gray-400 mb-8 overflow-x-auto whitespace-nowrap pb-2">
                     <Link href="/" className="hover:text-primary transition-colors">Home</Link>
                     <ChevronRight className="h-3 w-3" />
                     <Link href={`/shop?category=${product.category}`} className="hover:text-primary transition-colors">{product.category}</Link>
@@ -106,14 +116,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {/* Description & Specs Section */}
                 <div className="mt-16 mx-auto">
                     <div>
-                        <h2 className="text-xl font-black text-gray-700   italic tracking-tighter mb-6 flex items-center gap-3">
+                        <h2 className="text-xl font-black text-gray-700 italic tracking-tighter mb-6 flex items-center gap-3">
                             <div className="h-8 w-1.5 bg-primary rounded-full" />
                             Description
                         </h2>
                         <div className="text-text bg-white rounded-[2rem] p-8 border border-line shadow-xl shadow-primary/5 transition-all hover:shadow-primary/10">
                             <div
                                 className="text-base break-words text-gray-600 leading-relaxed font-medium prose prose-sm max-w-none ql-editor overflow-hidden
-                                        prose-headings:text-gray-700 prose-headings:font-black prose-headings:  
+                                        prose-headings:text-gray-700 prose-headings:font-black
                                         prose-p:text-gray-600 prose-li:text-gray-600 prose-strong:text-gray-700"
                                 dangerouslySetInnerHTML={{ __html: product.description }}
                             />
@@ -121,27 +131,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     </div>
                 </div>
 
-
-
-                {/* Related Products */}
-                {relatedProducts.length > 0 && (
-                    <div className="mt-24">
-                        <div className="flex items-center justify-between mb-12">
-                            <h2 className="text-xl font-black text-gray-700   italic tracking-tighter flex items-center gap-3">
-                                <div className="h-8 w-1.5 bg-primary rounded-full" />
-                                Related Products
-                            </h2>
-                            <Link href={`/shop?category=${product.category}`} className="text-xs font-black text-primary   tracking-widest hover:translate-x-1 transition-transform flex items-center gap-1">
-                                View All <ChevronRight className="h-4 w-4" />
-                            </Link>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 ">
-                            {relatedProducts.map((p: any) => (
-                                <ProductCard key={p._id} product={p} />
-                            ))}
-                        </div>
-                    </div>
-                )}
+                {/* Related Products streamed independently */}
+                <Suspense fallback={<div className="mt-12"><SectionProductsSkeleton count={4} /></div>}>
+                    <RelatedProductsSection category={product.category} currentId={product._id} />
+                </Suspense>
             </main>
         </div>
     );

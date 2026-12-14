@@ -5,11 +5,13 @@ import Link from 'next/link';
 import { useCartStore } from '@/lib/store';
 import { Button, Input } from '@/components/ui/shared';
 import { useRouter } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSession } from 'next-auth/react';
 import { toast } from 'react-hot-toast';
 import { pixelInitiateCheckout, pixelPurchase } from '@/lib/pixel';
 import { orderSchema, ShippingAddressInput } from '@/lib/validations';
+import CheckoutLoading from './loading';
+import { NavbarSkeleton } from '@/components/ui/Skeletons';
 
 const colorName = (color: any): string =>
     typeof color === 'object' ? color?.name || '' : color || '';
@@ -90,7 +92,7 @@ export default function CheckoutPage() {
         }
     };
 
-    if (!mounted) return null;
+    if (!mounted) return <CheckoutLoading />;
 
     if (items.length === 0) {
         return null;
@@ -175,7 +177,9 @@ export default function CheckoutPage() {
 
     return (
         <div className="min-h-screen bg-gray-50 pb-20">
-            <Navbar />
+            <Suspense fallback={<NavbarSkeleton />}>
+                <Navbar />
+            </Suspense>
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div className="flex items-center gap-4 mb-8">
@@ -491,20 +495,15 @@ export default function CheckoutPage() {
                             <Button
                                 form="checkout-form"
                                 type="submit"
-                                disabled={loading || !deliveryArea}
-                                className={`w-full mt-8 py-7 rounded-2xl text-white font-black   tracking-widest transition-all shadow-lg ${!deliveryArea
+                                isLoading={loading}
+                                loadingText="Processing Order..."
+                                disabled={!deliveryArea}
+                                className={`w-full mt-8 py-7 rounded-2xl text-white font-black tracking-widest transition-all shadow-lg ${!deliveryArea
                                     ? 'bg-gray-400 cursor-not-allowed'
                                     : 'bg-primary hover:bg-primary-dark hover:scale-[1.02] active:scale-[0.98] shadow-primary/25'
                                     }`}
                             >
-                                {loading ? (
-                                    <div className="flex items-center gap-2">
-                                        <div className="animate-spin h-4 w-4 border-2 border-white/50 border-t-white rounded-full"></div>
-                                        Processing Order...
-                                    </div>
-                                ) : (
-                                    !deliveryArea ? 'Select Delivery Area' : 'Complete Order')
-                                }
+                                {!deliveryArea ? 'Select Delivery Area' : 'Complete Order'}
                             </Button>
                         </div>
                     </div>

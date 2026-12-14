@@ -1,6 +1,6 @@
+import { Suspense } from 'react';
 import Navbar from '@/components/Navbar';
-import dbConnect from '@/lib/db';
-import { Product, Category } from '@/models/schema';
+import { getHomepageData } from '@/lib/queries';
 import { Metadata } from 'next';
 
 import AnnouncementBar from '@/components/homepage/AnnouncementBar';
@@ -18,8 +18,13 @@ import LatestArrivals from '@/components/homepage/LatestArrivals';
 import Brands from '@/components/homepage/Brands';
 import FAQ from '@/components/homepage/FAQ';
 import Newsletter from '@/components/homepage/Newsletter';
+import {
+  NavbarSkeleton,
+  CategoryGridSkeleton,
+  SectionProductsSkeleton,
+} from '@/components/ui/Skeletons';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Gadget Bazar BD - Premium Gadgets & Electronics Shop',
@@ -35,66 +40,12 @@ export const metadata: Metadata = {
   ],
 };
 
-const EMPTY = {
-  featuredProducts: [],
-  flashSaleProducts: [],
-  bestSellers: [],
-  latestArrivals: [],
-  categories: [],
-};
-
-async function getHomepageData() {
-  try {
-    await dbConnect();
-
-    const [
-      featuredProducts,
-      flashSaleProducts,
-      bestSellers,
-      latestArrivals,
-      categories,
-    ] = await Promise.all([
-      Product.find({ isActive: true })
-        .sort({ createdAt: -1 })
-        .limit(8)
-        .lean(),
-      Product.find({ isActive: true, discountPrice: { $gt: 0 } })
-        .sort({ createdAt: -1 })
-        .limit(8)
-        .lean(),
-      Product.find({ isActive: true, stock: { $gt: 0 } })
-        .sort({ createdAt: -1 })
-        .limit(12)
-        .lean(),
-      Product.find({ isActive: true })
-        .sort({ createdAt: -1 })
-        .limit(8)
-        .lean(),
-      Category.find({ isActive: true }).sort({ name: 1 }).lean(),
-    ]);
-
-    return {
-      featuredProducts: JSON.parse(JSON.stringify(featuredProducts)),
-      flashSaleProducts: JSON.parse(JSON.stringify(flashSaleProducts)),
-      bestSellers: JSON.parse(JSON.stringify(bestSellers)),
-      latestArrivals: JSON.parse(JSON.stringify(latestArrivals)),
-      categories: JSON.parse(JSON.stringify(categories)),
-    };
-  } catch {
-    return EMPTY;
-  }
-}
-
-export default async function Home() {
+async function HomepageCatalog() {
   const { featuredProducts, flashSaleProducts, bestSellers, latestArrivals, categories } =
     await getHomepageData();
 
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <AnnouncementBar />
-      <HeroBanner />
-      <TrustBadges />
+    <>
       <ShopByCategory categories={categories} />
       {flashSaleProducts.length > 0 && <FlashSale />}
       <FeaturedProducts products={featuredProducts} />
@@ -104,6 +55,31 @@ export default async function Home() {
       <CustomerReviews />
       <Statistics />
       {latestArrivals.length > 0 && <LatestArrivals products={latestArrivals} />}
+    </>
+  );
+}
+
+function HomepageCatalogFallback() {
+  return (
+    <>
+      <CategoryGridSkeleton />
+      <SectionProductsSkeleton count={8} />
+    </>
+  );
+}
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Suspense fallback={<NavbarSkeleton />}>
+        <Navbar />
+      </Suspense>
+      <AnnouncementBar />
+      <HeroBanner />
+      <TrustBadges />
+      <Suspense fallback={<HomepageCatalogFallback />}>
+        <HomepageCatalog />
+      </Suspense>
       <Brands />
       <FAQ />
       <Newsletter />

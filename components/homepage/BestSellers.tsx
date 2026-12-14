@@ -82,8 +82,8 @@ export default function BestSellers({ products }: { products: Product[] }) {
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex -ml-3">
             {products.map((product) => (
-              <div key={product._id} className="flex-[0_0_50%] sm:flex-[0_0_33.33%] lg:flex-[0_0_25%] pl-3 min-w-0">
-                <ProductCard product={JSON.parse(JSON.stringify(product))} />
+              <div key={product._id} className="flex-[0_0_50%] lg:flex-[0_0_33.3333%] pl-3 min-w-0">
+                <ProductCard product={product} />
               </div>
             ))}
           </div>

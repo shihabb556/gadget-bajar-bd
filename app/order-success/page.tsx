@@ -8,6 +8,7 @@ import { CheckCircle, Download, Package, ArrowRight, Printer, Loader2 } from 'lu
 import * as htmlToImage from 'html-to-image';
 import { toast } from 'react-hot-toast';
 import { jsPDF } from 'jspdf';
+import { NavbarSkeleton } from '@/components/ui/Skeletons';
 
 function OrderSuccessContent() {
     const searchParams = useSearchParams();
@@ -115,7 +116,9 @@ function OrderSuccessContent() {
 
     return (
         <div className="min-h-screen bg-gray-50 pb-20">
-            <Navbar />
+            <Suspense fallback={<NavbarSkeleton />}>
+                <Navbar />
+            </Suspense>
 
             <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
                 <div className="mb-8 flex justify-center">

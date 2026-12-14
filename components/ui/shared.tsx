@@ -1,6 +1,7 @@
 import * as React from "react"
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
+import { Loader2 } from "lucide-react"
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
@@ -11,6 +12,8 @@ export interface ButtonProps
     extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: 'default' | 'outline' | 'ghost' | 'destructive'
     size?: 'default' | 'sm' | 'lg' | 'icon'
+    isLoading?: boolean
+    loadingText?: string
 }
 
 const buttonVariants = {
@@ -28,18 +31,30 @@ const buttonSizes = {
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ className, variant = "default", size = "default", ...props }, ref) => {
+    ({ className, variant = "default", size = "default", isLoading = false, loadingText, disabled, children, ...props }, ref) => {
+        const isIconOnly = size === "icon";
         return (
             <button
                 className={cn(
-                    "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+                    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60",
                     buttonVariants[variant],
                     buttonSizes[size],
                     className
                 )}
                 ref={ref}
+                disabled={disabled || isLoading}
+                aria-busy={isLoading || undefined}
                 {...props}
-            />
+            >
+                {isLoading ? (
+                    <>
+                        <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+                        {!isIconOnly && (loadingText ?? children)}
+                    </>
+                ) : (
+                    children
+                )}
+            </button>
         )
     }
 )

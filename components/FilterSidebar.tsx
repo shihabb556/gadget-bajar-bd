@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useTransition } from 'react';
 import { Button, Input } from './ui/shared';
 import { ChevronRight, Filter, ShoppingBag } from 'lucide-react';
 
@@ -13,6 +13,7 @@ interface FilterSidebarProps {
 export default function FilterSidebar({ categories, onFilterApplied }: FilterSidebarProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const [isPending, startTransition] = useTransition();
 
     const [priceRange, setPriceRange] = useState({
         min: Number(searchParams.get('minPrice')) || 0,
@@ -32,7 +33,10 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
                 params.set(key, value);
             }
         });
-        router.push(`/shop?${params.toString()}`);
+        params.delete('page');
+        startTransition(() => {
+            router.push(`/shop?${params.toString()}`);
+        });
     };
 
     const handleCategoryToggle = (slug: string) => {
@@ -116,7 +120,9 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
                         onClick={() => {
                             setSelectedCategory(null);
                             setPriceRange({ min: 0, max: 150000 });
-                            router.push('/shop');
+                            startTransition(() => {
+                                router.push('/shop');
+                            });
                             onFilterApplied?.();
                         }}
                         className="text-[10px] font-black text-error uppercase tracking-widest hover:text-error/80 transition-colors"
@@ -174,7 +180,9 @@ export default function FilterSidebar({ categories, onFilterApplied }: FilterSid
                     </div>
                     <Button
                         onClick={handlePriceChange}
-                        className="w-full bg-gray-900 hover:bg-black text-white rounded-xl py-2 text-xs font-black   tracking-widest shadow-xl shadow-gray-100"
+                        isLoading={isPending}
+                        loadingText="Applying..."
+                        className="w-full bg-gray-900 hover:bg-black text-white rounded-xl py-2 text-xs font-black tracking-widest shadow-xl shadow-gray-100"
                     >
                         Apply Price
                     </Button>

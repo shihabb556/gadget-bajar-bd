@@ -153,10 +153,12 @@ function LoginForm() {
                     <div>
                         <Button
                             type="submit"
-                            disabled={loading || !!lockedUntil}
-                            className={`group relative flex w-full justify-center rounded-xl py-3 px-4 text-xs font-black   tracking-widest transition-all duration-300 ${lockedUntil ? 'bg-line text-text! border-line cursor-not-allowed shadow-none' : 'bg-primary text-white! hover:bg-primary-dark shadow-lg shadow-primary/25'}`}
+                            isLoading={loading}
+                            loadingText="Signing in..."
+                            disabled={!!lockedUntil}
+                            className={`group relative flex w-full justify-center rounded-xl py-3 px-4 text-xs font-black tracking-widest transition-all duration-300 ${lockedUntil ? 'bg-line text-text! border-line cursor-not-allowed shadow-none' : 'bg-primary text-white! hover:bg-primary-dark shadow-lg shadow-primary/25'}`}
                         >
-                            {loading ? 'Processing...' : lockedUntil ? 'Locked' : 'Sign in'}
+                            {lockedUntil ? 'Locked' : 'Sign in'}
                         </Button>
                         {lockedUntil && (
                             <p className="mt-4 text-center text-[10px] font-bold text-gray-400   tracking-tighter">
